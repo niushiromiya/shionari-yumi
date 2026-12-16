@@ -1,10 +1,5 @@
-import styles from './styles.module.css'
+import ComingSoon from '@/components/templates/coming-soon'
 
 export default function ArchivePage() {
-  return (
-    <main className={styles.page}>
-      <h1>Shionari Yumi: An Archive of Narumi Gen</h1>
-      <p>Segera hadir.</p>
-    </main>
-  )
+  return <ComingSoon />
 }
