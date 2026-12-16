@@ -7,7 +7,7 @@ A small mobile-first web archive of trivia about Narumi Gen, made to accompany a
 - React 19, TypeScript, Vite
 - React Router
 - MindAR for image-target recognition
-- Hosted on Vercel as a static single-page app, no backend
+- Hosted on GitHub Pages as a static single-page app, no backend
 
 ## Structure
 
@@ -55,7 +55,11 @@ The dev server runs at `http://localhost:5173`. Camera access needs a secure con
 
 ## Deployment
 
-Deployed to Vercel from the `dist` output. `vercel.json` rewrites every path to `index.html` so `/scan` and `/archive` work when opened directly.
+Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. The site is served from `https://niushiromiya.github.io/shionari-yumi/`, so the build runs with `VITE_BASE_PATH=/shionari-yumi/` and the router uses `import.meta.env.BASE_URL` as its basename. Use `VITE_BASE_PATH=/` for a custom domain (see `.env.example`).
+
+GitHub Pages has no rewrites, so the workflow copies `index.html` to `404.html`. Paths such as `/scan` and `/archive` open the app shell directly, and the server answers them with a 404 status.
+
+In the repository settings, Pages must use **GitHub Actions** as its source.
 
 ## Privacy
 
