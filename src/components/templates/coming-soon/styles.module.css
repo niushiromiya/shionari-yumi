@@ -1,0 +1,232 @@
+.sky {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 120%, #1b2a5c 0%, #0f1736 45%, #070b1f 100%);
+}
+
+.stars,
+.twinkle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #e8ecff, transparent),
+    radial-gradient(1.5px 1.5px at 90px 120px, #e8ecff, transparent),
+    radial-gradient(2px 2px at 160px 60px, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 230px 180px, #c9d3ff, transparent),
+    radial-gradient(1.5px 1.5px at 300px 90px, #e8ecff, transparent),
+    radial-gradient(2px 2px at 60px 220px, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 340px 250px, #c9d3ff, transparent);
+  background-size: 260px 220px;
+}
+
+.twinkle {
+  background-image:
+    radial-gradient(2px 2px at 70px 40px, #ffffff, transparent),
+    radial-gradient(2px 2px at 210px 150px, #ffffff, transparent),
+    radial-gradient(2px 2px at 310px 20px, #fff6d6, transparent),
+    radial-gradient(2px 2px at 130px 240px, #ffffff, transparent);
+  background-size: 420px 320px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+.content {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: 0.5rem;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0.75rem 0.75rem 1.5rem;
+}
+
+.banner {
+  padding: 0.875rem 1rem;
+  background: linear-gradient(135deg, var(--pink-light), var(--pink));
+  color: var(--on-pink);
+}
+
+.bannerTitle {
+  margin: 0 0 0.125rem;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.bannerSubtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.section {
+  padding: 0.875rem 1rem;
+}
+
+.section + .section {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.line {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  margin: 0.75rem 0 0;
+  color: #d4dbff;
+}
+
+.product {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.thumb {
+  flex: 0 0 6rem;
+  align-self: flex-start;
+  width: 6rem;
+  height: 6rem;
+  padding: 0.375rem;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.productName {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.variant {
+  display: inline-block;
+  margin: 0.375rem 0 0;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #c3ccff;
+  font-size: 0.75rem;
+}
+
+.shop {
+  border-top: 0;
+  font-weight: 600;
+}
+
+.badge {
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 0.25rem;
+  background: var(--pink);
+  color: var(--on-pink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.quantity {
+  margin: 0;
+  color: #aab6ee;
+  text-align: right;
+}
+
+.total {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d4dbff;
+  text-align: right;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  padding: 0.875rem 2.25rem 0.875rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+
+.row::-webkit-details-marker {
+  display: none;
+}
+
+.row::after {
+  position: absolute;
+  top: 50%;
+  right: 1.125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 2px solid #aab6ee;
+  border-right: 2px solid #aab6ee;
+  content: '';
+  transform: translateY(-50%) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.accordion[open] > .row::after {
+  transform: translateY(-75%) rotate(135deg);
+}
+
+.row:focus-visible {
+  outline: 2px solid #aab6ee;
+  outline-offset: -2px;
+}
+
+.error {
+  margin: 0 1rem 0.875rem;
+  padding: 0.875rem;
+  border-radius: 0.625rem;
+  background: rgba(0, 0, 0, 0.3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.errorCode {
+  margin: 0 0 0.625rem;
+  color: #ff9a9a;
+  font-weight: 700;
+}
+
+.errorCaption {
+  margin: 0;
+  color: #d4dbff;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .row::after {
+    transition: none;
+  }
+}
