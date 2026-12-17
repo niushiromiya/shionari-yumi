@@ -1,6 +1,10 @@
 const supportHref = 'https://x.com/u4638_niu'
 
 export const comingSoon = {
+  processing: {
+    brand: 'YAMAZON',
+    label: 'Memproses pesananmu',
+  },
   status: {
     title: 'Estimasi tiba: hanya Allah yang tahu',
     subtitle: 'Pesanan sedang diproses',
