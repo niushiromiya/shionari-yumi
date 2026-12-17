@@ -1,0 +1,31 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pill:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--pink-light), var(--pink));
+  color: var(--on-pink);
+}
+
+.ghost {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #d4dbff;
+  font-weight: 500;
+}
