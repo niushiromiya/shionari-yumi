@@ -1,0 +1,56 @@
+.screen {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 120%, #1b2a5c 0%, #0f1736 45%, #070b1f 100%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0.75rem;
+  pointer-events: none;
+}
+
+.docked {
+  justify-content: flex-end;
+  padding-bottom: 1.5rem;
+}
+
+.overlay > * {
+  pointer-events: auto;
+}
+
+.panel {
+  display: grid;
+  gap: 0.875rem;
+  padding: 1rem;
+  background: rgba(7, 11, 31, 0.72);
+}
+
+.hint {
+  margin: 0;
+  color: #ffd9e6;
+  font-size: 0.875rem;
+}
+
+.actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.actions:empty {
+  display: none;
+}
+
+.privacy {
+  margin: 0;
+  color: #e8ecff;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
