@@ -1,14 +1,57 @@
 import { useEffect, useState } from 'react'
 
-import { Processing } from '@/common/constants/processing'
+import { SearchHint } from '@/common/constants/search-hint'
+import { ScannerStatus } from '@/common/constants/scanner-status'
+import { useArScanner } from '@/components/organisms/ar-scanner/action'
+import { scan } from '@/data/scan'
 
-export function useProcessing() {
-  const [processing, setProcessing] = useState(true)
+function useSearchHint(active: boolean) {
+  const [elapsed, setElapsed] = useState(false)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setProcessing(false), Processing.DURATION_MS)
-    return () => window.clearTimeout(timer)
-  }, [])
+    if (!active) {
+      return
+    }
 
-  return processing
+    const timer = window.setTimeout(() => setElapsed(true), SearchHint.DELAY_MS)
+    return () => {
+      window.clearTimeout(timer)
+      setElapsed(false)
+    }
+  }, [active])
+
+  return elapsed
+}
+
+function resolveStartLabel(status: ScannerStatus) {
+  if (status === ScannerStatus.ERROR) {
+    return scan.actions.retry
+  }
+
+  return scan.actions.start
+}
+
+function isDocked(status: ScannerStatus) {
+  return (
+    status === ScannerStatus.INITIALIZING ||
+    status === ScannerStatus.SEARCHING ||
+    status === ScannerStatus.DETECTED
+  )
+}
+
+export function useScanPage() {
+  const { containerRef, state, start } = useArScanner()
+  const showHint = useSearchHint(state.status === ScannerStatus.SEARCHING)
+
+  return {
+    containerRef,
+    state,
+    docked: isDocked(state.status),
+    startLabel: resolveStartLabel(state.status),
+    showStart: state.status === ScannerStatus.IDLE || state.status === ScannerStatus.ERROR,
+    showArchive: state.detected,
+    showFallback: state.status === ScannerStatus.ERROR || showHint,
+    showHint,
+    onStart: start,
+  }
 }
