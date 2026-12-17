@@ -1,0 +1,51 @@
+.parcel {
+  display: grid;
+  justify-items: center;
+  width: 9rem;
+}
+
+.box {
+  width: 100%;
+  height: auto;
+  animation: bounce 0.7s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+
+.shadow {
+  width: 55%;
+  height: 0.5rem;
+  margin-top: 0.25rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  filter: blur(3px);
+  animation: shadow 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-1.5rem);
+  }
+}
+
+@keyframes shadow {
+  from {
+    opacity: 0.9;
+    transform: scaleX(1);
+  }
+
+  to {
+    opacity: 0.4;
+    transform: scaleX(0.65);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .shadow {
+    animation: none;
+  }
+}
