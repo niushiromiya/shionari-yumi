@@ -46,6 +46,18 @@
   padding: 0.75rem 0.75rem 1.5rem;
 }
 
+.content > * {
+  animation: rise 0.6s ease-out backwards;
+}
+
+.content > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.content > :nth-child(3) {
+  animation-delay: 0.3s;
+}
+
 .banner {
   padding: 0.875rem 1rem;
   background: linear-gradient(135deg, var(--pink-light), var(--pink));
@@ -210,6 +222,18 @@
   line-height: 1.5;
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes twinkle {
   from {
     opacity: 0.25;
@@ -221,6 +245,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .content > * {
+    animation: none;
+  }
+
   .twinkle {
     animation: none;
     opacity: 0.7;
