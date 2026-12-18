@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 
+import { ImageScanStatus } from '@/common/constants/image-scan-status'
 import { SearchHint } from '@/common/constants/search-hint'
 import { ScannerStatus } from '@/common/constants/scanner-status'
+import type { ScannerState } from '@/common/models/scanner'
 import { useArScanner } from '@/components/organisms/ar-scanner/action'
 import { scan } from '@/data/scan'
+import { matchImage } from '@/utils/image-scan'
 
 function useSearchHint(active: boolean) {
   const [elapsed, setElapsed] = useState(false)
@@ -31,6 +34,18 @@ function resolveStartLabel(status: ScannerStatus) {
   return scan.actions.start
 }
 
+function isStartable(status: ScannerStatus) {
+  return status === ScannerStatus.IDLE || status === ScannerStatus.ERROR
+}
+
+function resolveDisplayState(state: ScannerState, matched: boolean): ScannerState {
+  if (matched) {
+    return { status: ScannerStatus.DETECTED, detected: true, error: null }
+  }
+
+  return state
+}
+
 function isDocked(status: ScannerStatus) {
   return (
     status === ScannerStatus.INITIALIZING ||
@@ -39,19 +54,62 @@ function isDocked(status: ScannerStatus) {
   )
 }
 
+function resolveImageMessage(status: ImageScanStatus) {
+  switch (status) {
+    case ImageScanStatus.SCANNING:
+      return scan.image.scanning
+    case ImageScanStatus.MATCHED:
+      return ''
+    case ImageScanStatus.NOT_FOUND:
+      return scan.image.notFound
+    case ImageScanStatus.ERROR:
+      return scan.image.error
+    case ImageScanStatus.IDLE:
+      return ''
+  }
+}
+
+function useImageScan() {
+  const [status, setStatus] = useState(ImageScanStatus.IDLE)
+
+  async function select(file: File) {
+    setStatus(ImageScanStatus.SCANNING)
+
+    try {
+      const matched = await matchImage(file)
+      if (matched) {
+        setStatus(ImageScanStatus.MATCHED)
+        return
+      }
+
+      setStatus(ImageScanStatus.NOT_FOUND)
+    } catch {
+      setStatus(ImageScanStatus.ERROR)
+    }
+  }
+
+  return { status, select }
+}
+
 export function useScanPage() {
   const { containerRef, state, start } = useArScanner()
+  const image = useImageScan()
   const showHint = useSearchHint(state.status === ScannerStatus.SEARCHING)
+  const matched = image.status === ImageScanStatus.MATCHED
+  const startable = isStartable(state.status) && !matched
 
   return {
     containerRef,
-    state,
+    state: resolveDisplayState(state, matched),
     docked: isDocked(state.status),
     startLabel: resolveStartLabel(state.status),
-    showStart: state.status === ScannerStatus.IDLE || state.status === ScannerStatus.ERROR,
-    showArchive: state.detected,
-    showFallback: state.status === ScannerStatus.ERROR || showHint,
+    showStart: startable,
+    showArchive: state.detected || matched,
+    showFallback: !matched && (state.status === ScannerStatus.ERROR || showHint),
     showHint,
+    showUpload: startable && image.status !== ImageScanStatus.SCANNING,
+    imageMessage: resolveImageMessage(image.status),
     onStart: start,
+    onImageSelect: image.select,
   }
 }

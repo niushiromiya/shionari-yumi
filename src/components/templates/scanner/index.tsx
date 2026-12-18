@@ -4,6 +4,7 @@ import { PillVariant } from '@/common/constants/pill-variant'
 import type { ScannerState } from '@/common/models/scanner'
 import GlassCard from '@/components/atoms/glass-card'
 import PillAction from '@/components/atoms/pill-action'
+import ImageUpload from '@/components/molecules/image-upload'
 import ScannerStatusMessage from '@/components/molecules/scanner-status'
 import ArScanner from '@/components/organisms/ar-scanner'
 import { scan } from '@/data/scan'
@@ -19,7 +20,10 @@ type ScannerProps = {
   showArchive: boolean
   showFallback: boolean
   showHint: boolean
+  showUpload: boolean
+  imageMessage: string
   onStart: () => void
+  onImageSelect: (file: File) => void
 }
 
 export default function Scanner({
@@ -31,7 +35,10 @@ export default function Scanner({
   showArchive,
   showFallback,
   showHint,
+  showUpload,
+  imageMessage,
   onStart,
+  onImageSelect,
 }: ScannerProps) {
   const overlayClassName = [styles.overlay, docked && styles.docked].filter(Boolean).join(' ')
 
@@ -43,9 +50,11 @@ export default function Scanner({
           <div className={styles.panel}>
             <ScannerStatusMessage status={state.status} error={state.error} />
             {showHint && <p className={styles.hint}>{scan.hint}</p>}
+            {imageMessage && <p className={styles.hint}>{imageMessage}</p>}
             <div className={styles.actions}>
               {showStart && <PillAction label={startLabel} onClick={onStart} />}
               {showArchive && <PillAction label={scan.actions.archive} to="/archive" />}
+              {showUpload && <ImageUpload label={scan.actions.upload} onSelect={onImageSelect} />}
               {showFallback && (
                 <PillAction
                   label={scan.actions.fallback}

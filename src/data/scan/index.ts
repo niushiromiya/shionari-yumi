@@ -14,6 +14,12 @@ export const scan: {
     retry: string
     archive: string
     fallback: string
+    upload: string
+  }
+  image: {
+    scanning: string
+    notFound: string
+    error: string
   }
   hint: string
   privacy: string
@@ -61,6 +67,13 @@ export const scan: {
     retry: 'Coba lagi',
     archive: 'OPEN THE ARCHIVE',
     fallback: 'Buka arsip tanpa memindai',
+    upload: 'Unggah gambar ilustrasi',
+  },
+  image: {
+    scanning: 'Memeriksa gambar...',
+    notFound:
+      'Ilustrasi belum dikenali. Pakai gambar yang utuh, jelas, dan tidak terpotong, lalu coba lagi.',
+    error: 'Gambar tidak bisa diperiksa. Coba gambar lain.',
   },
   hint: 'Belum ketemu? Tambah cahaya atau miringkan kartunya sedikit.',
   privacy:
