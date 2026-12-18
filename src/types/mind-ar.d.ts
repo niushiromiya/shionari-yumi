@@ -25,3 +25,18 @@ declare module 'mind-ar/dist/mindar-image-three.prod.js' {
     addAnchor(targetIndex: number): MindARAnchor
   }
 }
+
+declare module 'mind-ar/dist/mindar-image.prod.js' {
+  export type MindARFeaturePoints = unknown
+
+  export class Controller {
+    constructor(options: { inputWidth: number; inputHeight: number })
+    addImageTargets(fileURL: string): Promise<unknown>
+    detect(input: HTMLCanvasElement): Promise<{ featurePoints: MindARFeaturePoints }>
+    match(
+      featurePoints: MindARFeaturePoints,
+      targetIndex: number,
+    ): Promise<{ modelViewTransform: unknown }>
+    dispose(): void
+  }
+}
