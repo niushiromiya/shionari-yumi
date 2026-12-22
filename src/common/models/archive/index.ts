@@ -1,0 +1,77 @@
+import type { ArchiveMenuId } from '@/common/constants/archive-menu-id'
+import type { CardBlock } from '@/common/constants/card-block'
+import type { CardElement } from '@/common/constants/card-element'
+import type { CardKind } from '@/common/constants/card-kind'
+import type { CardStyle } from '@/common/constants/card-style'
+import type { MoonPhase } from '@/common/constants/moon-phase'
+
+export type VocabularyEntry = {
+  term: string
+  definition: string
+}
+
+export type ArchiveCard = { id: string } & (
+  | { kind: CardKind.KANJI; eyebrow: string; character: string; body: string }
+  | { kind: CardKind.FULL_NAME; eyebrow: string; name: string; romaji: string; body: string }
+  | { kind: CardKind.NOTE; body: string; tag?: string }
+  | { kind: CardKind.VOCABULARY; eyebrow: string; entries: VocabularyEntry[] }
+  | { kind: CardKind.POEM; eyebrow: string; lines: string[]; body: string }
+  | {
+      kind: CardKind.STORY
+      tag?: string
+      eyebrow?: string
+      name?: string
+      heading: string
+      body: string
+    }
+  | { kind: CardKind.BIRTH_SYMBOL; eyebrow: string; name: string; body: string }
+)
+
+export type CardTextBlock = {
+  type: CardBlock.TEXT
+  element: CardElement
+  style: CardStyle
+  text: string
+  lang?: string
+}
+
+export type CardBlockData =
+  | CardTextBlock
+  | { type: CardBlock.SWATCH }
+  | { type: CardBlock.POEM; lines: string[] }
+  | { type: CardBlock.VOCABULARY; entries: VocabularyEntry[] }
+
+export type ArchiveDeck = {
+  id: string
+  label: string
+  cards: ArchiveCard[]
+}
+
+type MenuBase = {
+  id: ArchiveMenuId
+  label: string
+  title: string
+  phase: MoonPhase
+}
+
+export type SheetMenu = MenuBase & { decks: ArchiveDeck[] }
+
+export type LinkMenu = MenuBase & { to: string }
+
+export type ArchiveMenu = SheetMenu | LinkMenu
+
+export type ActiveSheet = {
+  menu: SheetMenu
+  key: string
+}
+
+export type Archive = {
+  brand: {
+    kanji: string
+    title: string
+    temporaryCaption: string
+    shortTitle: string[]
+    shortCaption: string
+  }
+  menus: ArchiveMenu[]
+}
