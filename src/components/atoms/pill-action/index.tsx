@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 import { PillVariant } from '@/common/constants/pill-variant'
 
-import styles from './styles.module.css'
+import { resolvePillClassName } from './action'
 
 type PillActionProps = {
   label: string
@@ -17,7 +17,7 @@ export default function PillAction({
   to,
   onClick,
 }: PillActionProps) {
-  const className = `${styles.pill} ${styles[variant]}`
+  const className = resolvePillClassName(variant)
 
   if (to) {
     return (
