@@ -1,0 +1,56 @@
+.frame {
+  position: relative;
+  height: 100%;
+}
+
+.frame::after {
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid rgba(222, 234, 251, 0.22);
+  border-radius: 0.5rem;
+  background:
+    radial-gradient(circle at 0 0, #0c1038 0 4px, rgba(222, 234, 251, 0.5) 4px 5px, transparent 5px)
+      0 0 / 14px 14px no-repeat,
+    radial-gradient(
+        circle at 100% 0,
+        #0c1038 0 4px,
+        rgba(222, 234, 251, 0.5) 4px 5px,
+        transparent 5px
+      )
+      100% 0 / 14px 14px no-repeat,
+    radial-gradient(
+        circle at 0 100%,
+        #0c1038 0 4px,
+        rgba(222, 234, 251, 0.5) 4px 5px,
+        transparent 5px
+      )
+      0 100% / 14px 14px no-repeat,
+    radial-gradient(
+        circle at 100% 100%,
+        #0c1038 0 4px,
+        rgba(222, 234, 251, 0.5) 4px 5px,
+        transparent 5px
+      )
+      100% 100% / 14px 14px no-repeat;
+  content: '';
+  pointer-events: none;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: safe center;
+  height: 100%;
+  overflow-y: auto;
+  touch-action: pan-y;
+  padding: 1.5rem 1.25rem 3rem;
+  border: 1px solid rgba(222, 234, 251, 0.45);
+  border-radius: 0.875rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(90, 110, 210, 0.28), transparent 65%),
+    linear-gradient(to bottom, #151b54, #0c1038);
+  box-shadow: 0 12px 32px rgba(3, 4, 22, 0.5);
+  text-align: center;
+}

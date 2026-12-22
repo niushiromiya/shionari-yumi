@@ -1,0 +1,7 @@
+.swatch {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border: 1px dashed rgba(234, 238, 255, 0.5);
+  border-radius: 50%;
+}
