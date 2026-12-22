@@ -1,14 +1,13 @@
-import ComingSoon from '@/components/templates/coming-soon'
-import OrderProcessing from '@/components/templates/order-processing'
+import Archive from '@/components/templates/archive'
 
-import { useProcessing } from './action'
+import { useArchivePage } from './action'
 
 export default function ArchivePage() {
-  const processing = useProcessing()
+  const { content, ...archivePage } = useArchivePage()
 
-  if (processing) {
-    return <OrderProcessing />
+  if (!content) {
+    return null
   }
 
-  return <ComingSoon />
+  return <Archive content={content} {...archivePage} />
 }
