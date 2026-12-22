@@ -9,6 +9,7 @@ import ScannerStatusMessage from '@/components/molecules/scanner-status'
 import ArScanner from '@/components/organisms/ar-scanner'
 import { scan } from '@/data/scan'
 
+import { resolveOverlayClassName } from './action'
 import styles from './styles.module.css'
 
 type ScannerProps = {
@@ -40,7 +41,7 @@ export default function Scanner({
   onStart,
   onImageSelect,
 }: ScannerProps) {
-  const overlayClassName = [styles.overlay, docked && styles.docked].filter(Boolean).join(' ')
+  const overlayClassName = resolveOverlayClassName(docked)
 
   return (
     <main className={styles.screen}>
