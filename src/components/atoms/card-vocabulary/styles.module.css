@@ -1,0 +1,27 @@
+.vocabulary {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+}
+
+.vocabulary div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  text-align: left;
+}
+
+.vocabulary dt {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.vocabulary dd {
+  margin: 0;
+  color: rgba(234, 238, 255, 0.66);
+  font-size: 0.875rem;
+  font-style: italic;
+}
