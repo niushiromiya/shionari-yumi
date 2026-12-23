@@ -35,7 +35,7 @@ describe('scannerReducer', () => {
     expect(state).toEqual({ status: ScannerStatus.DETECTED, detected: true, error: null })
   })
 
-  it('keeps detected latched after the target is lost', () => {
+  it('clears detected after the target is lost', () => {
     const state = run([
       { type: ScannerEventType.START },
       { type: ScannerEventType.READY },
@@ -44,7 +44,7 @@ describe('scannerReducer', () => {
     ])
 
     expect(state.status).toBe(ScannerStatus.SEARCHING)
-    expect(state.detected).toBe(true)
+    expect(state.detected).toBe(false)
   })
 
   it('keeps detected when ready arrives after a detection', () => {
@@ -71,7 +71,7 @@ describe('scannerReducer', () => {
     })
   })
 
-  it('keeps detected latched when an error happens after detection', () => {
+  it('clears detected when an error happens after detection', () => {
     const state = run([
       { type: ScannerEventType.START },
       { type: ScannerEventType.FOUND },
@@ -79,7 +79,7 @@ describe('scannerReducer', () => {
     ])
 
     expect(state.status).toBe(ScannerStatus.ERROR)
-    expect(state.detected).toBe(true)
+    expect(state.detected).toBe(false)
   })
 
   it('can restart after an error and clears the error', () => {
