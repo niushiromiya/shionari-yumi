@@ -20,8 +20,8 @@ export function scannerReducer(state: ScannerState, event: ScannerEvent): Scanne
     case ScannerEventType.FOUND:
       return { status: ScannerStatus.DETECTED, detected: true, error: null }
     case ScannerEventType.LOST:
-      return { ...state, status: ScannerStatus.SEARCHING }
+      return { ...state, status: ScannerStatus.SEARCHING, detected: false }
     case ScannerEventType.FAIL:
-      return { status: ScannerStatus.ERROR, detected: state.detected, error: event.error }
+      return { status: ScannerStatus.ERROR, detected: false, error: event.error }
   }
 }
