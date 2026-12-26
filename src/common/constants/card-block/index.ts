@@ -2,6 +2,8 @@ export enum CardBlock {
   KANJI = 'kanji',
   TEXT = 'text',
   SWATCH = 'swatch',
-  POEM = 'poem',
+  WAKA = 'waka',
+  DIALOGUE = 'dialogue',
+  DISGUISE = 'disguise',
   VOCABULARY = 'vocabulary',
 }

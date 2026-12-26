@@ -3,7 +3,8 @@ export enum CardKind {
   FULL_NAME = 'full-name',
   NOTE = 'note',
   VOCABULARY = 'vocabulary',
-  POEM = 'poem',
-  STORY = 'story',
+  WAKA = 'waka',
+  DIALOGUE = 'dialogue',
+  DISGUISE = 'disguise',
   BIRTH_SYMBOL = 'birth-symbol',
 }
