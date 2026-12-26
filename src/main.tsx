@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 
 import '@fontsource/rufina/400.css'
 import '@fontsource/noto-serif/400.css'
+import '@fontsource/noto-serif/400-italic.css'
 import '@fontsource/noto-serif/500.css'
 import '@fontsource/noto-serif/700.css'
 import '@fontsource/noto-serif-jp/400.css'

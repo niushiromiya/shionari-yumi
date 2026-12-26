@@ -1,5 +1,4 @@
 .fullName,
-.heading,
 .birthName {
   margin: 0;
   font-family: var(--serif);
@@ -11,7 +10,6 @@
   letter-spacing: 0.12em;
 }
 
-.heading,
 .birthName {
   font-size: 1.25rem;
   letter-spacing: 0.05em;
@@ -62,5 +60,11 @@
 @media (max-height: 600px) {
   .fullName {
     font-size: 2rem;
+  }
+}
+
+@media (min-width: 768px) and (min-height: 601px) {
+  .eyebrow {
+    font-size: 0.8125rem;
   }
 }

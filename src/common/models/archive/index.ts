@@ -15,6 +15,36 @@ export type KanjiReading = {
   romaji: string
 }
 
+export type WakaContent = {
+  lines: string[]
+  poet: string
+  romaji: string[]
+  translation: string
+  source: string
+}
+
+export type DialogueContent = {
+  exchanges: { speech: string; speaker: string }[]
+  paragraphs: string[]
+}
+
+// splitAt colours only the left part of a kanji; the value is where the gap sits, in em
+export type NameGlyph = { text: string; accent?: boolean; splitAt?: number }
+
+export type DisguiseContent = {
+  alias: { kanji: NameGlyph[]; reading: string; note: string }
+  between: string
+  real: { kanji: NameGlyph[]; reading: string }
+  pieces: string
+  closing: string
+}
+
+export type CardWakaBlock = { type: CardBlock.WAKA } & WakaContent
+
+export type CardDialogueBlock = { type: CardBlock.DIALOGUE } & DialogueContent
+
+export type CardDisguiseBlock = { type: CardBlock.DISGUISE } & DisguiseContent
+
 export type ArchiveCard = { id: string } & (
   | {
       kind: CardKind.KANJI
@@ -26,15 +56,9 @@ export type ArchiveCard = { id: string } & (
   | { kind: CardKind.FULL_NAME; eyebrow: string; name: string; romaji: string; body: string }
   | { kind: CardKind.NOTE; body: string; tag?: string }
   | { kind: CardKind.VOCABULARY; eyebrow: string; entries: VocabularyEntry[] }
-  | { kind: CardKind.POEM; eyebrow: string; lines: string[]; body: string }
-  | {
-      kind: CardKind.STORY
-      tag?: string
-      eyebrow?: string
-      name?: string
-      heading: string
-      body: string
-    }
+  | ({ kind: CardKind.WAKA } & WakaContent)
+  | ({ kind: CardKind.DIALOGUE } & DialogueContent)
+  | ({ kind: CardKind.DISGUISE } & DisguiseContent)
   | { kind: CardKind.BIRTH_SYMBOL; eyebrow: string; name: string; body: string }
 )
 
@@ -58,7 +82,9 @@ export type CardBlockData =
   | CardTextBlock
   | CardKanjiBlock
   | { type: CardBlock.SWATCH }
-  | { type: CardBlock.POEM; lines: string[] }
+  | CardWakaBlock
+  | CardDialogueBlock
+  | CardDisguiseBlock
   | { type: CardBlock.VOCABULARY; entries: VocabularyEntry[] }
 
 export type ArchiveDeck = {

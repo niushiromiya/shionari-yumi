@@ -109,25 +109,62 @@ export const archive: Archive = {
           cards: [
             {
               id: 'waka',
-              kind: CardKind.POEM,
-              eyebrow: 'Waka',
+              kind: CardKind.WAKA,
               lines: ['照る月を', '弓張としも', 'いふことは', '山の端さして', '入ればなりけり'],
-              body: 'Bacaan dan terjemahan menyusul.',
+              poet: '凡河内躬恒',
+              romaji: [
+                'teru tsuki o yumihari to shi mo iu\u00a0koto\u00a0wa',
+                'yama no ha sashite ireba narikeri',
+              ],
+              translation:
+                'Bulan yang bersinar itu disebut busur yang terentang, karena ia terbenam seakan membidik tepian gunung.',
+              source: 'Ōshikōchi no Mitsune, Yamato Monogatari 132',
             },
             {
-              id: 'interpretation',
-              kind: CardKind.STORY,
-              tag: 'Tafsir kreatif',
-              heading: '入る · 射る',
-              body: 'Isi menyusul. Permainan makna ini ditulis sebagai tafsir, bukan klaim isi puisi.',
+              id: 'why-this-poem',
+              kind: CardKind.DIALOGUE,
+              exchanges: [
+                {
+                  speech: '“Mengapa bulan dipanggil busur?”',
+                  speaker: 'Kaisar Daigo, suatu malam terang bulan',
+                },
+                {
+                  speech: '“Karena sambil terbenam, ia *membidik* gunung.”',
+                  speaker: 'Mitsune, lewat waka tadi',
+                },
+              ],
+              paragraphs: [
+                'Dalam bahasa Jepang klasik, terbenam (入\u2060る) dan memanah (射\u2060る) terdengar sama. Jadi dalam satu kata, bulan tenggelam sekaligus melepaskan panahnya.',
+                'Narumi menyimpan busur itu di namanya, lengkap dengan talinya: Gen (弦). Dan seperti bulan itu, bidikannya tak pernah meleset.',
+              ],
             },
             {
               id: 'site-name',
-              kind: CardKind.STORY,
-              eyebrow: 'Nama situs',
-              name: '汐鳴り弓',
-              heading: 'shionari yumi',
-              body: 'Alasan di balik nama ini menyusul.',
+              kind: CardKind.DISGUISE,
+              alias: {
+                kanji: [
+                  { text: '汐', splitAt: 0.33 },
+                  { text: '鳴', accent: true },
+                  { text: 'り' },
+                  { text: '弓', accent: true },
+                ],
+                reading: 'Shionari Yumi',
+                note: 'gemuruh laut saat pasang, dan sebuah busur',
+              },
+              between:
+                'Laut yang bergemuruh itu Narumi, tali busur adalah Gen. Tapi di dalam 弦, busurnya (弓) sudah ada sejak awal.',
+              real: {
+                kanji: [
+                  { text: '鳴', accent: true },
+                  { text: '海', splitAt: 0.32 },
+                  { text: '弦', splitAt: 0.41 },
+                ],
+                reading: 'Narumi Gen',
+              },
+              pieces:
+                'Riak airnya, bunyinya, busurnya. Shionari Yumi adalah kepingan namanya sendiri, yang sedang menyamar.',
+              closing:
+                'Gemuruh itu hanya terdengar selama lautnya menolak tenang. Persis orangnya.',
             },
           ],
         },

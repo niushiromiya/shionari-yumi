@@ -1,0 +1,52 @@
+.dialogue {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 1.25em;
+  justify-content: space-evenly;
+  align-self: stretch;
+  padding: clamp(0px, 10cqi - 1.5rem, 2.25rem) clamp(0.25rem, 10.5cqi - 1.25rem, 2.625rem) 0;
+  font-size: clamp(0.875rem, 3cqi, 1.09375rem);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.dialogue p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.muted {
+  color: #aab2d8;
+  font-size: clamp(0.75rem, 2.4cqi, 0.875rem);
+}
+
+.exchange {
+  max-width: 80%;
+}
+
+.exchange + .exchange {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.dialogue .speech {
+  font-size: clamp(1.125rem, 4.7cqi, 1.6875rem);
+  line-height: 1.45;
+}
+
+.dialogue .speech + .muted {
+  margin-top: 0.5em;
+}
+
+@media (max-height: 600px) {
+  .dialogue {
+    padding-top: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .dialogue .speech {
+    font-size: 1rem;
+  }
+}

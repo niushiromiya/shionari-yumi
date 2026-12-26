@@ -24,13 +24,8 @@ describe('resolveCardBlocks', () => {
   })
 
   it('drops empty blocks and keeps ids unique', () => {
-    const blocks = resolveCardBlocks({
-      id: 'story',
-      kind: CardKind.STORY,
-      heading: 'judul',
-      body: 'isi',
-    })
+    const blocks = resolveCardBlocks({ id: 'note', kind: CardKind.NOTE, body: 'isi' })
 
-    expect(blocks.map(({ id }) => id)).toEqual(['story-0', 'story-1'])
+    expect(blocks.map(({ id }) => id)).toEqual(['note-0', 'note-1'])
   })
 })
