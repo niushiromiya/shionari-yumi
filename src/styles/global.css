@@ -3,6 +3,8 @@
   --pink-light: #f8a5c2;
   --pink: #f06fa0;
   --on-pink: #4a1030;
+  --serif: 'Noto Serif', 'Noto Serif JP', serif;
+  --title: 'Rufina', var(--serif);
 }
 
 * {
@@ -11,7 +13,12 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: var(--serif);
   background: #0b1026;
   color: #e8ecff;
+}
+
+button,
+input {
+  font-family: inherit;
 }

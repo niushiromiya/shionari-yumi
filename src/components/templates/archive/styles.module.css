@@ -1,10 +1,9 @@
 .screen {
-  --serif: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif', Georgia, serif;
   --ease: cubic-bezier(0.6, 0.05, 0.2, 1);
   --row: min(calc(80svh / var(--count)), 8rem);
   --hero: 6.5rem;
-  --gap: 1.5rem;
-  --text-height: 7.1rem;
+  --gap: 2.25rem;
+  --text-height: 15.25rem;
   position: relative;
   height: 100svh;
   overflow: hidden;
@@ -86,7 +85,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0 2rem;
+  padding: 0 1.25rem;
   text-align: center;
   transform: translateY(-50%);
   transition:
@@ -104,18 +103,29 @@
 }
 
 .brand h1 {
-  margin: 0.25rem 0 0;
-  font-family: var(--serif);
-  font-size: 2.375rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  margin: 0.125rem 0 0;
+  font-family: var(--title);
+  font-size: clamp(1.875rem, 9.5vw, 2.375rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
   line-height: 1.25;
 }
 
 .caption {
-  margin: 0.5rem 0 0;
+  max-width: 20rem;
+  margin: 1.25rem 0 0;
   color: rgba(234, 238, 255, 0.66);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  text-wrap: balance;
+}
+
+.dedication {
+  margin: 2rem 0 0;
+  color: #deeafb;
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  text-wrap: balance;
 }
 
 .shortBrand {
@@ -135,9 +145,9 @@
 
 .shortTitle {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--title);
   font-size: 1.5rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.06em;
   line-height: 1.35;
 }
 
@@ -170,8 +180,8 @@
   width: 1rem;
   height: 1rem;
   margin: 0 auto;
-  border-right: 1px solid rgba(255, 255, 255, 0.72);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+  border-right: 2px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.9);
   transform: rotate(45deg);
   animation: bob 2.2s ease-in-out infinite;
 }
@@ -183,7 +193,7 @@
 }
 
 .down {
-  top: calc(50% + (var(--hero) + var(--gap)) / 2 + 4.9rem);
+  top: calc(50% + (var(--hero) + var(--gap)) / 2 + var(--text-height) / 2 + 0.75rem);
   left: 50%;
 }
 
@@ -222,7 +232,7 @@
 @keyframes bob {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.7;
     translate: 0 0;
   }
 
@@ -235,7 +245,7 @@
 @keyframes bob-up {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.7;
     translate: 0 0;
   }
 
@@ -246,6 +256,14 @@
 }
 
 @media (min-width: 768px) {
+  .screen {
+    --text-height: 13.75rem;
+  }
+
+  .caption {
+    max-width: 26rem;
+  }
+
   .column {
     max-width: 44rem;
   }
@@ -258,7 +276,7 @@
 @media (max-height: 600px) {
   .screen {
     --hero: 4.5rem;
-    --gap: 1rem;
+    --gap: 1.25rem;
   }
 
   .brand h1 {

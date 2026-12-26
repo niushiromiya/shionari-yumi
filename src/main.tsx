@@ -2,6 +2,14 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 
+import '@fontsource/rufina/400.css'
+import '@fontsource/noto-serif/400.css'
+import '@fontsource/noto-serif/500.css'
+import '@fontsource/noto-serif/700.css'
+import '@fontsource/noto-serif-jp/400.css'
+import '@fontsource/noto-serif-jp/500.css'
+import '@fontsource/noto-serif-jp/700.css'
+
 import App from '@/App'
 import '@/styles/global.css'
 
