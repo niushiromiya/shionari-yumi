@@ -1,0 +1,88 @@
+.waka {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 1.25em;
+  justify-content: safe center;
+  align-self: stretch;
+  padding: clamp(0px, 10cqi - 1.5rem, 2.25rem) clamp(0.25rem, 10.5cqi - 1.25rem, 2.625rem) 0;
+  font-size: clamp(0.875rem, 3cqi, 1.09375rem);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.waka p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.muted {
+  color: #aab2d8;
+  font-size: clamp(0.75rem, 2.4cqi, 0.875rem);
+}
+
+.waka .poem {
+  align-self: flex-end;
+  font-family: var(--serif);
+  /* cqw, not cqi: in vertical text cqi measures the height */
+  font-size: clamp(1.5rem, 6.2cqw, 2.25rem);
+  letter-spacing: 0.06em;
+  line-height: 1.75;
+  writing-mode: vertical-rl;
+}
+
+.poem span {
+  display: block;
+  padding-inline-start: calc(var(--step) * 0.55em);
+  white-space: nowrap;
+}
+
+.poem .poet {
+  padding: 0;
+  color: #aab2d8;
+  font-size: 0.48em;
+  line-height: 3.4;
+  text-align: end;
+}
+
+.below {
+  display: grid;
+  gap: 0.9em;
+}
+
+.waka .romaji {
+  color: #aab2d8;
+  font-size: clamp(0.75rem, 2.4cqi, 0.875rem);
+  font-style: italic;
+}
+
+.romaji span {
+  display: block;
+}
+
+@media (max-height: 600px) {
+  .waka {
+    padding-top: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .waka .poem {
+    font-size: 1.0625rem;
+  }
+
+  .waka .romaji,
+  .waka .muted {
+    font-size: 0.6875rem;
+  }
+
+  .below {
+    gap: 0.4em;
+  }
+}
+
+@media (min-height: 760px) {
+  .below {
+    gap: 1.4em;
+  }
+}

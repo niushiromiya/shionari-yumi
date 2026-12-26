@@ -50,19 +50,29 @@ function listCardBlocks(card: ArchiveCard): (CardBlockData | null)[] {
         text(CardElement.HEADING, CardStyle.EYEBROW, card.eyebrow),
         { type: CardBlock.VOCABULARY, entries: card.entries },
       ]
-    case CardKind.POEM:
+    case CardKind.WAKA:
       return [
-        text(CardElement.HEADING, CardStyle.EYEBROW, card.eyebrow),
-        { type: CardBlock.POEM, lines: card.lines },
-        body(card.body),
+        {
+          type: CardBlock.WAKA,
+          lines: card.lines,
+          poet: card.poet,
+          romaji: card.romaji,
+          translation: card.translation,
+          source: card.source,
+        },
       ]
-    case CardKind.STORY:
+    case CardKind.DIALOGUE:
+      return [{ type: CardBlock.DIALOGUE, exchanges: card.exchanges, paragraphs: card.paragraphs }]
+    case CardKind.DISGUISE:
       return [
-        text(CardElement.SPAN, CardStyle.TAG, card.tag),
-        eyebrow(card.eyebrow),
-        text(CardElement.SPAN, CardStyle.FULL_NAME, card.name, 'ja'),
-        text(CardElement.HEADING, CardStyle.HEADING, card.heading),
-        body(card.body),
+        {
+          type: CardBlock.DISGUISE,
+          alias: card.alias,
+          between: card.between,
+          real: card.real,
+          pieces: card.pieces,
+          closing: card.closing,
+        },
       ]
     case CardKind.BIRTH_SYMBOL:
       return [
