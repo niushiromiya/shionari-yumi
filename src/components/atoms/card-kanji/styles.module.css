@@ -1,0 +1,167 @@
+.kanjiCard {
+  align-self: stretch;
+  padding: 0 0.25rem;
+  text-align: left;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 0.75rem;
+}
+
+.character {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.readings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-self: stretch;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.readings > div + div {
+  border-left: 1px solid rgba(222, 234, 251, 0.2);
+}
+
+.readings h4 {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 0.25rem;
+  color: rgba(234, 238, 255, 0.66);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.readings h4::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  content: '';
+}
+
+.onyomi h4::before {
+  background: var(--pink-light);
+}
+
+.kunyomi h4::before {
+  background: #7fd0e6;
+}
+
+.readings ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.readings li {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.readings li + li {
+  margin-top: 0.25rem;
+}
+
+.readings span {
+  white-space: nowrap;
+}
+
+.readings small {
+  color: rgba(234, 238, 255, 0.55);
+  font-size: 0.6875rem;
+}
+
+.section {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(222, 234, 251, 0.35);
+}
+
+.section h4 {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 0.25rem;
+  background: var(--pink-light);
+  color: var(--on-pink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.section ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.section li {
+  margin-bottom: 0.5rem;
+  color: rgba(234, 238, 255, 0.82);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 768px) {
+  .kanjiCard {
+    padding: 0 2rem;
+  }
+
+  .readings {
+    margin-top: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .readings h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .readings small {
+    font-size: 0.9375rem;
+  }
+
+  .readings li + li {
+    margin-top: 0.5rem;
+  }
+
+  .section li {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-height: 600px) {
+  .character {
+    font-size: 3rem;
+  }
+
+  .head {
+    padding-bottom: 0.5rem;
+  }
+
+  .readings {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .section {
+    padding-top: 0.5rem;
+  }
+
+  .section h4 {
+    margin-bottom: 0.375rem;
+  }
+
+  .section li {
+    margin-bottom: 0.125rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+}

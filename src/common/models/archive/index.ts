@@ -10,8 +10,19 @@ export type VocabularyEntry = {
   definition: string
 }
 
+export type KanjiReading = {
+  kana: string
+  romaji: string
+}
+
 export type ArchiveCard = { id: string } & (
-  | { kind: CardKind.KANJI; eyebrow: string; character: string; body: string }
+  | {
+      kind: CardKind.KANJI
+      character: string
+      onyomi?: KanjiReading[]
+      kunyomi?: KanjiReading[]
+      meanings: string[]
+    }
   | { kind: CardKind.FULL_NAME; eyebrow: string; name: string; romaji: string; body: string }
   | { kind: CardKind.NOTE; body: string; tag?: string }
   | { kind: CardKind.VOCABULARY; eyebrow: string; entries: VocabularyEntry[] }
@@ -35,8 +46,17 @@ export type CardTextBlock = {
   lang?: string
 }
 
+export type CardKanjiBlock = {
+  type: CardBlock.KANJI
+  character: string
+  onyomi?: KanjiReading[]
+  kunyomi?: KanjiReading[]
+  meanings: string[]
+}
+
 export type CardBlockData =
   | CardTextBlock
+  | CardKanjiBlock
   | { type: CardBlock.SWATCH }
   | { type: CardBlock.POEM; lines: string[] }
   | { type: CardBlock.VOCABULARY; entries: VocabularyEntry[] }
@@ -69,9 +89,9 @@ export type Archive = {
   brand: {
     kanji: string
     title: string
-    temporaryCaption: string
+    caption: string
     shortTitle: string[]
-    shortCaption: string
+    dedication: string
   }
   menus: ArchiveMenu[]
 }

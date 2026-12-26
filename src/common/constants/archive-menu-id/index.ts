@@ -1,7 +1,7 @@
 export enum ArchiveMenuId {
-  NAME = 'nama',
+  AKSARA = 'aksara',
   TRIVIA = 'trivia',
-  MOON = 'bulan',
-  BIRTH = 'lahir',
+  ABOUT = 'tentang',
+  SYMBOL = 'simbol',
   ORDER = 'order',
 }

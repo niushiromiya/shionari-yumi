@@ -7,49 +7,61 @@ export const archive: Archive = {
   brand: {
     kanji: '汐鳴り弓',
     title: 'shionari yumi',
-    temporaryCaption: 'Arsip kecil untuk Narumi Gen',
+    caption:
+      'Di antara debur ombak yang tak pernah tenang, bulan tenggelam bagai busur yang terentang',
+    dedication: 'Teruntuk yang terkasih, Narumi Gen',
     shortTitle: ['shionari', 'yumi'],
-    shortCaption: 'Arsip Narumi Gen',
   },
   menus: [
     {
-      id: ArchiveMenuId.NAME,
-      label: 'Nama',
-      title: 'Nama',
+      id: ArchiveMenuId.AKSARA,
+      label: 'Aksara',
+      title: 'Aksara',
       phase: MoonPhase.NEW,
       decks: [
         {
-          id: 'nama',
-          label: 'Nama',
+          id: 'aksara',
+          label: 'Aksara',
           cards: [
             {
               id: 'kanji-naru',
               kind: CardKind.KANJI,
-              eyebrow: 'Huruf 1 dari 3',
               character: '鳴',
-              body: 'Bacaan dan arti menyusul.',
+              onyomi: [{ kana: 'メイ', romaji: 'mei' }],
+              kunyomi: [
+                { kana: 'なく', romaji: 'naku' },
+                { kana: 'なる', romaji: 'naru' },
+                { kana: 'ならす', romaji: 'narasu' },
+              ],
+              meanings: [
+                'bersuara; bergema; berkicau; meraung.',
+                'umumnya dipakai untuk suara dari hewan, benda, atau fenomena alam.',
+              ],
             },
             {
               id: 'kanji-umi',
               kind: CardKind.KANJI,
-              eyebrow: 'Huruf 2 dari 3',
               character: '海',
-              body: 'Bacaan dan arti menyusul.',
+              onyomi: [{ kana: 'カイ', romaji: 'kai' }],
+              kunyomi: [{ kana: 'うみ', romaji: 'umi' }],
+              meanings: [
+                'laut; samudra; perairan.',
+                'sering dipakai secara metaforis untuk menggambarkan sesuatu yang terkumpul dalam jumlah sangat besar hingga menyerupai lautan.',
+                'populer digunakan sebagai nama karena memberikan kesan luas, bebas, dan alami.',
+              ],
             },
             {
               id: 'kanji-gen',
               kind: CardKind.KANJI,
-              eyebrow: 'Huruf 3 dari 3',
               character: '弦',
-              body: 'Bacaan dan arti menyusul.',
-            },
-            {
-              id: 'full-name',
-              kind: CardKind.FULL_NAME,
-              eyebrow: 'Nama utuh',
-              name: '鳴海弦',
-              romaji: 'Narumi Gen',
-              body: 'Arti nama utuh menyusul.',
+              onyomi: [{ kana: 'ゲン', romaji: 'gen' }],
+              kunyomi: [{ kana: 'つる', romaji: 'tsuru' }],
+              meanings: [
+                'tali busur; senar.',
+                'sebutan untuk tali pada busur panah (弓弦 — yumizuru / yuzuru).',
+                'sebutan untuk senar pada instrumen seperti gitar, biola, harpa, atau koto.',
+                'di buku matematika Jepang, dipakai secara teknis untuk tali busur (chord) pada lingkaran.',
+              ],
             },
           ],
         },
@@ -86,14 +98,14 @@ export const archive: Archive = {
       ],
     },
     {
-      id: ArchiveMenuId.MOON,
-      label: 'Bulan',
-      title: 'Bulan',
+      id: ArchiveMenuId.ABOUT,
+      label: 'Tentang',
+      title: 'Tentang',
       phase: MoonPhase.FIRST_QUARTER,
       decks: [
         {
-          id: 'bulan',
-          label: 'Bulan',
+          id: 'tentang',
+          label: 'Tentang',
           cards: [
             {
               id: 'waka',
@@ -122,9 +134,9 @@ export const archive: Archive = {
       ],
     },
     {
-      id: ArchiveMenuId.BIRTH,
-      label: 'Lahir',
-      title: 'Kelahiran',
+      id: ArchiveMenuId.SYMBOL,
+      label: 'Simbol',
+      title: 'Simbol',
       phase: MoonPhase.GIBBOUS,
       decks: [
         {
@@ -170,8 +182,8 @@ export const archive: Archive = {
     },
     {
       id: ArchiveMenuId.ORDER,
-      label: 'Pesanan',
-      title: 'Pesanan',
+      label: 'Pesananmu',
+      title: 'Pesananmu',
       phase: MoonPhase.FULL,
       to: '/order',
     },
