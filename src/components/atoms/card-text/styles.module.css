@@ -1,15 +1,9 @@
-.kanji,
 .fullName,
 .heading,
 .birthName {
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
-}
-
-.kanji {
-  font-size: 5.5rem;
-  line-height: 1.1;
 }
 
 .fullName {
@@ -66,10 +60,6 @@
 }
 
 @media (max-height: 600px) {
-  .kanji {
-    font-size: 3.5rem;
-  }
-
   .fullName {
     font-size: 2rem;
   }

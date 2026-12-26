@@ -1,3 +1,4 @@
+import { ArchiveMenuId } from '@/common/constants/archive-menu-id'
 import { archive } from '@/data/archive'
 
 const decks = archive.menus.flatMap((menu) => {
@@ -29,12 +30,12 @@ describe('archive data', () => {
   })
 
   it('orders the menus from new moon to full moon', () => {
-    expect(archive.menus.map((menu) => menu.label)).toEqual([
-      'Nama',
-      'Trivia',
-      'Bulan',
-      'Lahir',
-      'Pesanan',
+    expect(archive.menus.map((menu) => menu.id)).toEqual([
+      ArchiveMenuId.AKSARA,
+      ArchiveMenuId.TRIVIA,
+      ArchiveMenuId.ABOUT,
+      ArchiveMenuId.SYMBOL,
+      ArchiveMenuId.ORDER,
     ])
   })
 })

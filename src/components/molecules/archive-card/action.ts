@@ -24,9 +24,13 @@ function listCardBlocks(card: ArchiveCard): (CardBlockData | null)[] {
   switch (card.kind) {
     case CardKind.KANJI:
       return [
-        eyebrow(card.eyebrow),
-        text(CardElement.HEADING, CardStyle.KANJI, card.character, 'ja'),
-        body(card.body),
+        {
+          type: CardBlock.KANJI,
+          character: card.character,
+          onyomi: card.onyomi,
+          kunyomi: card.kunyomi,
+          meanings: card.meanings,
+        },
       ]
     case CardKind.FULL_NAME:
       return [

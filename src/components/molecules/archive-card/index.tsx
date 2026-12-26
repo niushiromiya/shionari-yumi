@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 
 import { CardBlock } from '@/common/constants/card-block'
 import type { ArchiveCard as Card, CardBlockData } from '@/common/models/archive'
+import CardKanji from '@/components/atoms/card-kanji'
 import CardPoem from '@/components/atoms/card-poem'
 import CardSwatch from '@/components/atoms/card-swatch'
 import CardText from '@/components/atoms/card-text'
@@ -12,6 +13,7 @@ import styles from './styles.module.css'
 
 const cardBlocks = {
   [CardBlock.TEXT]: CardText,
+  [CardBlock.KANJI]: CardKanji,
   [CardBlock.SWATCH]: CardSwatch,
   [CardBlock.POEM]: CardPoem,
   [CardBlock.VOCABULARY]: CardVocabulary,

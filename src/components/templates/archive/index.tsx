@@ -57,7 +57,8 @@ export default function Archive({
               {brand.kanji}
             </p>
             <h1>{brand.title}</h1>
-            <p className={styles.caption}>{brand.temporaryCaption}</p>
+            <p className={styles.caption}>{brand.caption}</p>
+            <p className={styles.dedication}>{brand.dedication}</p>
           </header>
 
           <div className={styles.shortBrand} aria-hidden="true">
@@ -66,7 +67,7 @@ export default function Archive({
                 <span key={word}>{word}</span>
               ))}
             </p>
-            <p className={styles.shortCaption}>{brand.shortCaption}</p>
+            <p className={styles.shortCaption}>{brand.dedication}</p>
           </div>
 
           <MoonMenu menus={menus} hidden={intro} onOpen={onOpen} />
