@@ -4,6 +4,7 @@ import { GatePhase } from '@/common/constants/gate-phase'
 import { Processing } from '@/common/constants/processing'
 import { Release } from '@/common/constants/release'
 import { resolveRemaining } from '@/utils/countdown'
+import { hasUnboxed, rememberUnboxed, resolveArrivalPhase } from '@/utils/unboxing'
 
 const opensAt = Date.parse(import.meta.env.VITE_OPENS_AT || Release.OPENS_AT)
 
@@ -11,16 +12,20 @@ function readRemaining() {
   return resolveRemaining(Date.now(), opensAt)
 }
 
-function resolveInitialPhase() {
-  if (readRemaining().done) {
-    return GatePhase.OPEN
+function resolveInitialPhase(unbox: boolean) {
+  if (!readRemaining().done) {
+    return GatePhase.LOCKED
   }
 
-  return GatePhase.LOCKED
+  if (unbox && !hasUnboxed()) {
+    return GatePhase.DELIVERING
+  }
+
+  return GatePhase.OPEN
 }
 
-export function useReleaseGate() {
-  const [phase, setPhase] = useState(resolveInitialPhase)
+export function useReleaseGate(unbox: boolean) {
+  const [phase, setPhase] = useState(() => resolveInitialPhase(unbox))
   const [remaining, setRemaining] = useState(readRemaining)
 
   useEffect(() => {
@@ -46,9 +51,17 @@ export function useReleaseGate() {
       return
     }
 
-    const timer = window.setTimeout(() => setPhase(GatePhase.OPEN), Processing.DURATION_MS)
+    const timer = window.setTimeout(
+      () => setPhase(resolveArrivalPhase(unbox, hasUnboxed())),
+      Processing.DURATION_MS,
+    )
     return () => window.clearTimeout(timer)
-  }, [phase])
+  }, [phase, unbox])
 
-  return { phase, remaining }
+  function onUnboxed() {
+    rememberUnboxed()
+    setPhase(GatePhase.OPEN)
+  }
+
+  return { phase, remaining, onUnboxed }
 }
