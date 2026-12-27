@@ -1,5 +1,4 @@
-.fullName,
-.birthName {
+.fullName {
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
@@ -10,12 +9,6 @@
   letter-spacing: 0.12em;
 }
 
-.birthName {
-  font-size: 1.25rem;
-  letter-spacing: 0.05em;
-}
-
-.birthName,
 .placeholder {
   color: rgba(234, 238, 255, 0.66);
   font-style: italic;

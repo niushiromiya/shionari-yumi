@@ -2,7 +2,10 @@ import { ArchiveMenuId } from '@/common/constants/archive-menu-id'
 import { CardKind } from '@/common/constants/card-kind'
 import { LunarPhase } from '@/common/constants/lunar-phase'
 import { MoonPhase } from '@/common/constants/moon-phase'
+import { SymbolVisual } from '@/common/constants/symbol-visual'
 import type { Archive } from '@/common/models/archive'
+
+const hanaPrime = { label: 'HanaPrime', href: 'https://hanaprime.jp/language-flower/12-28/' }
 
 export const archive: Archive = {
   brand: {
@@ -330,39 +333,137 @@ export const archive: Archive = {
         {
           id: 'flower',
           label: 'Bunga',
+          cover: { kanji: '花', reading: 'はな' },
           cards: [
             {
-              id: 'birth-flower',
+              id: 'flower-tsuwabuki',
               kind: CardKind.BIRTH_SYMBOL,
-              eyebrow: 'Bunga lahir',
-              name: 'Nama bunga',
-              body: 'Bahasa bunga menyusul, setelah diverifikasi.',
+              visual: {
+                type: SymbolVisual.PHOTO,
+                src: '/assets/simbol/tsuwabuki.jpg',
+                alt: 'Leopard plant berbunga kuning dengan kelopak panjang',
+              },
+              japanese: { text: '石蕗', reading: 'つわぶき' },
+              name: 'Leopard plant',
+              latin: 'Farfugium japonicum',
+              latinItalic: true,
+              label: 'Bahasa bunga',
+              meaning: 'Rendah hati, takkan kalah oleh kesulitan, “duhai cintaku, bangkitlah”.',
+              story:
+                'Bunga kuning yang mekar justru saat udara mulai dingin. Soal rendah hati, boleh ditanyakan langsung ke orangnya.',
+              sources: [hanaPrime],
+              credit: {
+                label: 'Wouter Hagens, domain publik',
+                href: 'https://commons.wikimedia.org/wiki/File:Ligularia_tussilaginea_C.jpg',
+              },
+            },
+            {
+              id: 'flower-pomegranate',
+              kind: CardKind.BIRTH_SYMBOL,
+              visual: {
+                type: SymbolVisual.PHOTO,
+                src: '/assets/simbol/delima.jpg',
+                alt: 'Bunga delima merah dan bakal buahnya',
+              },
+              japanese: { text: '柘榴', reading: 'ざくろ' },
+              name: 'Delima',
+              latin: 'Punica granatum',
+              latinItalic: true,
+              label: 'Bahasa bunga',
+              meaning: 'Keanggunan yang matang, pelindung generasi penerus, kebodohan.',
+              story:
+                'Arti-artinya tidak akur satu sama lain. Dia pasti hanya mengakui yang pertama.',
+              sources: [hanaPrime],
+              credit: {
+                label: 'Anna Anichkova, CC BY-SA 3.0, dipotong',
+                href: 'https://commons.wikimedia.org/wiki/File:Punica_granatum_2524.jpg',
+              },
+            },
+            {
+              id: 'flower-senryo',
+              kind: CardKind.BIRTH_SYMBOL,
+              visual: {
+                type: SymbolVisual.PHOTO,
+                src: '/assets/simbol/senryo.jpg',
+                alt: 'Sarcandra glabra dengan buah merah kecil di atas daun hijau',
+              },
+              japanese: { text: '千両', reading: 'せんりょう' },
+              name: 'Sarcandra glabra',
+              nameItalic: true,
+              label: 'Bahasa bunga',
+              meaning: 'Jelita, kekayaan, bakat yang melimpah.',
+              story:
+                'Nama Jepangnya berarti seribu ryō, uang emas zaman dahulu. Bakatnya jelas ada. Kekayaannya masih dalam perjalanan bersama kurir.',
+              sources: [hanaPrime],
+              credit: {
+                label: 'KENPEI, CC BY-SA 3.0, dipotong',
+                href: 'https://commons.wikimedia.org/wiki/File:Sarcandra_glabra2.jpg',
+              },
+            },
+            {
+              id: 'flower-slipper-orchid',
+              kind: CardKind.BIRTH_SYMBOL,
+              visual: {
+                type: SymbolVisual.PHOTO,
+                src: '/assets/simbol/anggrek-kasut.jpg',
+                alt: 'Anggrek kasut dengan kelopak putih berbintik dan kantong cokelat',
+              },
+              japanese: { text: 'パフィオペディラム' },
+              name: 'Anggrek kasut',
+              latin: 'Paphiopedilum',
+              latinItalic: true,
+              label: 'Bahasa bunga',
+              meaning: 'Plin-plan, penuh pertimbangan, bertanggung jawab.',
+              story: 'Yang pertama kelihatan setiap hari. Dua sisanya baru muncul kalau ada kaiju.',
+              sources: [hanaPrime],
+              credit: {
+                label: 'LBM1948, CC BY-SA 4.0, dipotong',
+                href: 'https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo,_bot%C3%A1nico_(2007)_19.jpg',
+              },
             },
           ],
         },
         {
           id: 'star',
           label: 'Bintang',
+          cover: { kanji: '星', reading: 'ほし' },
           cards: [
             {
               id: 'birth-star',
               kind: CardKind.BIRTH_SYMBOL,
-              eyebrow: 'Bintang lahir',
-              name: 'Nama bintang',
-              body: 'Bahasa bintang menyusul, setelah diverifikasi.',
+              visual: { type: SymbolVisual.STAR_MAP },
+              japanese: { text: 'カウス・アウストラーリス' },
+              name: 'Kaus Australis',
+              latin: 'Epsilon Sagittarii',
+              latinItalic: true,
+              label: 'Bahasa bintang',
+              meaning: 'Kerja sama yang tenang.',
+              story:
+                'Kaus berasal dari kata Arab untuk busur, dan australis berarti selatan. Inilah bintang paling terang di Sagitarius, sang pemanah. Busurnya cocok. Bahasa bintangnya mungkin salah kirim.',
+              sources: [
+                { label: 'Oiwai-item', href: 'https://www.oiwai-item.com/star/12/28' },
+                { label: 'Wikipedia', href: 'https://en.wikipedia.org/wiki/Epsilon_Sagittarii' },
+              ],
             },
           ],
         },
         {
           id: 'color',
           label: 'Warna',
+          cover: { kanji: '色', reading: 'いろ' },
           cards: [
             {
               id: 'birth-color',
               kind: CardKind.BIRTH_SYMBOL,
-              eyebrow: 'Warna',
-              name: 'Warna citra',
-              body: 'Kode warna menyusul.',
+              visual: { type: SymbolVisual.COLOR, hex: '#cb981b' },
+              japanese: { text: 'ジョーンミエル' },
+              name: 'Jaune miel',
+              latin: '#CB981B',
+              label: 'Bahasa warna',
+              meaning: 'Harga diri, wawasan, dan suasana hati yang gampang berubah.',
+              story:
+                'Kuning madu, warna untuk orang kaya yang royal. Royalnya benar, makanya tidak kaya-kaya.',
+              sources: [{ label: 'Birthday Color', href: 'https://birthday-color.com/1228' }],
             },
           ],
         },

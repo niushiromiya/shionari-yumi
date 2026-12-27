@@ -5,6 +5,7 @@ import type { CardKind } from '@/common/constants/card-kind'
 import type { CardStyle } from '@/common/constants/card-style'
 import type { LunarPhase } from '@/common/constants/lunar-phase'
 import type { MoonPhase } from '@/common/constants/moon-phase'
+import type { SymbolVisual } from '@/common/constants/symbol-visual'
 
 export type KanjiReading = {
   kana: string
@@ -81,6 +82,27 @@ export type DisguiseContent = {
   closing: string
 }
 
+export type SymbolArt =
+  | { type: SymbolVisual.PHOTO; src: string; alt: string }
+  | { type: SymbolVisual.STAR_MAP }
+  | { type: SymbolVisual.COLOR; hex: string }
+
+export type SymbolContent = {
+  visual: SymbolArt
+  japanese: { text: string; reading?: string }
+  name: string
+  nameItalic?: boolean
+  latin?: string
+  latinItalic?: boolean
+  label: string
+  meaning: string
+  story: string
+  sources: TriviaSource[]
+  credit?: TriviaSource
+}
+
+export type CardSymbolBlock = { type: CardBlock.SYMBOL } & SymbolContent
+
 export type CardWakaBlock = { type: CardBlock.WAKA } & WakaContent
 
 export type CardDialogueBlock = { type: CardBlock.DIALOGUE } & DialogueContent
@@ -112,7 +134,7 @@ export type ArchiveCard = { id: string } & (
   | ({ kind: CardKind.WAKA } & WakaContent)
   | ({ kind: CardKind.DIALOGUE } & DialogueContent)
   | ({ kind: CardKind.DISGUISE } & DisguiseContent)
-  | { kind: CardKind.BIRTH_SYMBOL; eyebrow: string; name: string; body: string }
+  | ({ kind: CardKind.BIRTH_SYMBOL } & SymbolContent)
 )
 
 export type CardTextBlock = {
@@ -134,7 +156,7 @@ export type CardKanjiBlock = {
 export type CardBlockData =
   | CardTextBlock
   | CardKanjiBlock
-  | { type: CardBlock.SWATCH }
+  | CardSymbolBlock
   | CardWakaBlock
   | CardDialogueBlock
   | CardDisguiseBlock
@@ -143,9 +165,15 @@ export type CardBlockData =
   | CardCalendarBlock
   | CardPhasesBlock
 
+export type DeckCover = {
+  kanji: string
+  reading: string
+}
+
 export type ArchiveDeck = {
   id: string
   label: string
+  cover?: DeckCover
   cards: ArchiveCard[]
 }
 
