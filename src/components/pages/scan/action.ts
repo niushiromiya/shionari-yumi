@@ -54,10 +54,6 @@ function isDocked(status: ScannerStatus) {
   )
 }
 
-function isBusy(status: ScannerStatus, imageStatus: ImageScanStatus) {
-  return status === ScannerStatus.INITIALIZING || imageStatus === ImageScanStatus.SCANNING
-}
-
 function resolveImageMessage(status: ImageScanStatus) {
   switch (status) {
     case ImageScanStatus.SCANNING:
@@ -113,7 +109,6 @@ export function useScanPage() {
     showHint,
     showUpload: startable && image.status !== ImageScanStatus.SCANNING,
     imageMessage: resolveImageMessage(image.status),
-    busy: isBusy(state.status, image.status),
     onStart: start,
     onImageSelect: image.select,
   }

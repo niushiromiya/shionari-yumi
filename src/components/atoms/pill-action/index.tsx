@@ -8,6 +8,7 @@ type PillActionProps = {
   label: string
   variant?: PillVariant
   to?: string
+  state?: object
   onClick?: () => void
 }
 
@@ -15,13 +16,14 @@ export default function PillAction({
   label,
   variant = PillVariant.PRIMARY,
   to,
+  state,
   onClick,
 }: PillActionProps) {
   const className = resolvePillClassName(variant)
 
   if (to) {
     return (
-      <Link className={className} to={to}>
+      <Link className={className} to={to} state={state}>
         {label}
       </Link>
     )

@@ -6,7 +6,7 @@ import ScannerStatusMessage from '@/components/molecules/scanner-status'
 import ArScanner from '@/components/organisms/ar-scanner'
 import { scan } from '@/data/scan'
 
-import { renderActions, renderHints, renderSpinner, resolveOverlayClassName } from './action'
+import { renderActions, renderHints, resolveOverlayClassName } from './action'
 import styles from './styles.module.css'
 
 type ScannerProps = {
@@ -20,7 +20,6 @@ type ScannerProps = {
   showHint: boolean
   showUpload: boolean
   imageMessage: string
-  busy: boolean
   onStart: () => void
   onImageSelect: (file: File) => void
 }
@@ -36,7 +35,6 @@ export default function Scanner({
   showHint,
   showUpload,
   imageMessage,
-  busy,
   onStart,
   onImageSelect,
 }: ScannerProps) {
@@ -48,7 +46,6 @@ export default function Scanner({
       <div className={overlayClassName}>
         <GlassCard>
           <div className={styles.panel}>
-            {renderSpinner(busy)}
             <ScannerStatusMessage status={state.status} error={state.error} />
             {renderHints(showHint, imageMessage)}
             <div className={styles.actions}>
