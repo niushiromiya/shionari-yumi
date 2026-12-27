@@ -1,4 +1,5 @@
 .sky {
+  font-family: var(--shop);
   position: relative;
   display: grid;
   place-items: center;

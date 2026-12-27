@@ -5,6 +5,7 @@
   --on-pink: #4a1030;
   --serif: 'Noto Serif', 'Noto Serif JP', serif;
   --title: 'Rufina', var(--serif);
+  --shop: 'Nunito Sans', system-ui, sans-serif;
 }
 
 * {
