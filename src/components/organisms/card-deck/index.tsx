@@ -5,9 +5,10 @@ import styles from './styles.module.css'
 
 type CardDeckProps = {
   cards: Card[]
+  flipIn?: boolean
 }
 
-export default function CardDeck({ cards }: CardDeckProps) {
+export default function CardDeck({ cards, flipIn = false }: CardDeckProps) {
   const { stackRef, empty, showDots, status, items, handlers } = useCardDeck(cards)
 
   if (empty) {
@@ -15,7 +16,7 @@ export default function CardDeck({ cards }: CardDeckProps) {
   }
 
   return (
-    <div className={styles.deck}>
+    <div className={styles.deck} data-flip={flipIn}>
       <div
         ref={stackRef}
         className={styles.stack}
