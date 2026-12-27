@@ -1,0 +1,92 @@
+.content {
+  --pink: #f0a6c0;
+  --muted: #aab2d8;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(34px, 10cqi, 60px) clamp(28px, 10.5cqi, 62px) 58px;
+  font-size: clamp(14.5px, 3cqi, 17.5px);
+  line-height: 1.65;
+}
+
+.content p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.circle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 33cqi;
+  aspect-ratio: 1;
+  border: 1px solid #6f79ad;
+  border-radius: 50%;
+  outline: 1px solid #434b85;
+  outline-offset: 5px;
+  background: #1b2160;
+}
+
+.circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content .japanese {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(32px, 9.5cqi, 54px);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.content .kana {
+  color: var(--muted);
+  font-size: clamp(11.5px, 2.7cqi, 15.5px);
+  white-space: normal;
+}
+
+.japanese rt {
+  color: var(--muted);
+  font-size: 0.26em;
+  letter-spacing: 0.1em;
+}
+
+.name {
+  font-size: clamp(17px, 4.2cqi, 24px);
+  line-height: 1.4;
+}
+
+.latin,
+.label,
+.source {
+  color: var(--muted);
+  font-size: clamp(12px, 2.4cqi, 14px);
+}
+
+.content .meaning {
+  margin-top: 2px;
+  color: var(--pink);
+  font-size: clamp(16px, 3.4cqi, 19.5px);
+  line-height: 1.55;
+}
+
+.source a {
+  color: inherit;
+  text-decoration-color: #6f79ad;
+  text-underline-offset: 0.3em;
+}
+
+.source a:hover,
+.source a:focus-visible {
+  color: var(--pink);
+}

@@ -3,7 +3,7 @@ import type { ComponentType } from 'react'
 import CardKanji from '@/components/atoms/card-kanji'
 import CardDialogue from '@/components/atoms/card-dialogue'
 import CardDisguise from '@/components/atoms/card-disguise'
-import CardSwatch from '@/components/atoms/card-swatch'
+import CardSymbol from '@/components/atoms/card-symbol'
 import CardText from '@/components/atoms/card-text'
 import CardCalendar from '@/components/atoms/card-calendar'
 import CardDefinition from '@/components/atoms/card-definition'
@@ -14,6 +14,7 @@ import CardWaka from '@/components/atoms/card-waka'
 import { CardBlock } from '@/common/constants/card-block'
 import { CardElement } from '@/common/constants/card-element'
 import { CardKind } from '@/common/constants/card-kind'
+import { CardLayout } from '@/common/constants/card-layout'
 import { CardStyle } from '@/common/constants/card-style'
 import type { ArchiveCard, CardBlockData } from '@/common/models/archive'
 
@@ -128,12 +129,30 @@ function listCardBlocks(card: ArchiveCard): (CardBlockData | null)[] {
       ]
     case CardKind.BIRTH_SYMBOL:
       return [
-        eyebrow(card.eyebrow),
-        { type: CardBlock.SWATCH },
-        text(CardElement.HEADING, CardStyle.BIRTH_NAME, card.name),
-        body(card.body),
+        {
+          type: CardBlock.SYMBOL,
+          visual: card.visual,
+          japanese: card.japanese,
+          name: card.name,
+          nameItalic: card.nameItalic,
+          latin: card.latin,
+          latinItalic: card.latinItalic,
+          label: card.label,
+          meaning: card.meaning,
+          story: card.story,
+          sources: card.sources,
+          credit: card.credit,
+        },
       ]
   }
+}
+
+export function resolveCardLayout(card: ArchiveCard) {
+  if (card.kind === CardKind.BIRTH_SYMBOL) {
+    return CardLayout.FILL
+  }
+
+  return CardLayout.STACKED
 }
 
 export function resolveCardBlocks(card: ArchiveCard) {
@@ -145,7 +164,7 @@ export function resolveCardBlocks(card: ArchiveCard) {
 const cardBlocks = {
   [CardBlock.TEXT]: CardText,
   [CardBlock.KANJI]: CardKanji,
-  [CardBlock.SWATCH]: CardSwatch,
+  [CardBlock.SYMBOL]: CardSymbol,
   [CardBlock.WAKA]: CardWaka,
   [CardBlock.DIALOGUE]: CardDialogue,
   [CardBlock.DISGUISE]: CardDisguise,

@@ -1,16 +1,12 @@
 import type { ArchiveCard as Card } from '@/common/models/archive'
+import CardFrame from '@/components/atoms/card-frame'
 
-import { renderCardBlocks } from './action'
-import styles from './styles.module.css'
+import { renderCardBlocks, resolveCardLayout } from './action'
 
 type ArchiveCardProps = {
   card: Card
 }
 
 export default function ArchiveCard({ card }: ArchiveCardProps) {
-  return (
-    <div className={styles.frame}>
-      <div className={styles.body}>{renderCardBlocks(card)}</div>
-    </div>
-  )
+  return <CardFrame layout={resolveCardLayout(card)}>{renderCardBlocks(card)}</CardFrame>
 }

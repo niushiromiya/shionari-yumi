@@ -3,7 +3,6 @@ export enum CardStyle {
   TAG = 'tag',
   EYEBROW = 'eyebrow',
   FULL_NAME = 'fullName',
-  BIRTH_NAME = 'birthName',
   ROMAJI = 'romaji',
   PLACEHOLDER = 'placeholder',
 }
