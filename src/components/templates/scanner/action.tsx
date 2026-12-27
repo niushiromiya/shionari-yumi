@@ -2,7 +2,6 @@ import { Fragment } from 'react'
 import type { ReactNode } from 'react'
 
 import { PillVariant } from '@/common/constants/pill-variant'
-import MoonSpinner from '@/components/atoms/moon-spinner'
 import PillAction from '@/components/atoms/pill-action'
 import ImageUpload from '@/components/molecules/image-upload'
 import { scan } from '@/data/scan'
@@ -31,10 +30,6 @@ export function resolveOverlayClassName(docked: boolean) {
   return [styles.overlay, docked && styles.docked].filter(Boolean).join(' ')
 }
 
-export function renderSpinner(busy: boolean) {
-  return renderShown([{ id: 'spinner', shown: busy, node: <MoonSpinner /> }])
-}
-
 export function renderHints(showHint: boolean, imageMessage: string) {
   return renderShown([
     { id: 'search', shown: showHint, node: <p className={styles.hint}>{scan.hint}</p> },
@@ -60,7 +55,7 @@ export function renderActions({
     {
       id: 'archive',
       shown: showArchive,
-      node: <PillAction label={scan.actions.archive} to="/archive" />,
+      node: <PillAction label={scan.actions.archive} to="/archive" state={{ reveal: true }} />,
     },
     {
       id: 'upload',
@@ -70,7 +65,14 @@ export function renderActions({
     {
       id: 'fallback',
       shown: showFallback,
-      node: <PillAction label={scan.actions.fallback} to="/archive" variant={PillVariant.GHOST} />,
+      node: (
+        <PillAction
+          label={scan.actions.fallback}
+          to="/archive"
+          state={{ reveal: true }}
+          variant={PillVariant.GHOST}
+        />
+      ),
     },
   ])
 }

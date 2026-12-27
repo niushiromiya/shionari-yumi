@@ -65,7 +65,7 @@ export const scan: {
   actions: {
     start: 'Mulai pindai',
     retry: 'Coba lagi',
-    archive: 'OPEN THE ARCHIVE',
+    archive: 'Buka arsip',
     fallback: 'Buka arsip tanpa memindai',
     upload: 'Unggah gambar ilustrasi',
   },
