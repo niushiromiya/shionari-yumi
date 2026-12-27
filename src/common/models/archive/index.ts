@@ -3,12 +3,8 @@ import type { CardBlock } from '@/common/constants/card-block'
 import type { CardElement } from '@/common/constants/card-element'
 import type { CardKind } from '@/common/constants/card-kind'
 import type { CardStyle } from '@/common/constants/card-style'
+import type { LunarPhase } from '@/common/constants/lunar-phase'
 import type { MoonPhase } from '@/common/constants/moon-phase'
-
-export type VocabularyEntry = {
-  term: string
-  definition: string
-}
 
 export type KanjiReading = {
   kana: string
@@ -28,7 +24,55 @@ export type DialogueContent = {
   paragraphs: string[]
 }
 
-export type NameGlyph = { text: string; accent?: boolean; splitAt?: number }
+export type NameGlyph = {
+  text: string
+  accent?: boolean
+  faded?: boolean
+  ruby?: string
+  splitAt?: number
+}
+
+export type TriviaSource = { label: string; href: string }
+
+export type HomophoneContent = {
+  kanji: NameGlyph[]
+  intro: string
+  meanings: { term: NameGlyph[]; meaning: string }[]
+  closing: string
+  sources: TriviaSource[]
+}
+
+export type DefinitionContent = {
+  kanji: NameGlyph[]
+  caption: string
+  quote: string
+  paragraphs: string[]
+  sources: TriviaSource[]
+}
+
+export type MoonMoment = { day: number; time: string }
+
+export type PhasesContent = {
+  kanji: NameGlyph[]
+  intro: string
+  phases: {
+    phase: LunarPhase
+    term: NameGlyph[]
+    name: string
+    description: string
+  }[]
+  note: string
+  sources: TriviaSource[]
+}
+
+export type CalendarContent = {
+  year: number
+  initialMonth: number
+  months: { lastQuarter: MoonMoment[]; firstQuarter: MoonMoment[] }[]
+  highlight: { month: number; day: number; label: string; story: string }
+  note: string
+  sources: TriviaSource[]
+}
 
 export type DisguiseContent = {
   alias: { kanji: NameGlyph[]; reading: string; note: string }
@@ -43,6 +87,14 @@ export type CardDialogueBlock = { type: CardBlock.DIALOGUE } & DialogueContent
 
 export type CardDisguiseBlock = { type: CardBlock.DISGUISE } & DisguiseContent
 
+export type CardHomophoneBlock = { type: CardBlock.HOMOPHONE } & HomophoneContent
+
+export type CardDefinitionBlock = { type: CardBlock.DEFINITION } & DefinitionContent
+
+export type CardCalendarBlock = { type: CardBlock.CALENDAR } & CalendarContent
+
+export type CardPhasesBlock = { type: CardBlock.PHASES } & PhasesContent
+
 export type ArchiveCard = { id: string } & (
   | {
       kind: CardKind.KANJI
@@ -53,7 +105,10 @@ export type ArchiveCard = { id: string } & (
     }
   | { kind: CardKind.FULL_NAME; eyebrow: string; name: string; romaji: string; body: string }
   | { kind: CardKind.NOTE; body: string; tag?: string }
-  | { kind: CardKind.VOCABULARY; eyebrow: string; entries: VocabularyEntry[] }
+  | ({ kind: CardKind.HOMOPHONE } & HomophoneContent)
+  | ({ kind: CardKind.DEFINITION } & DefinitionContent)
+  | ({ kind: CardKind.CALENDAR } & CalendarContent)
+  | ({ kind: CardKind.PHASES } & PhasesContent)
   | ({ kind: CardKind.WAKA } & WakaContent)
   | ({ kind: CardKind.DIALOGUE } & DialogueContent)
   | ({ kind: CardKind.DISGUISE } & DisguiseContent)
@@ -83,7 +138,10 @@ export type CardBlockData =
   | CardWakaBlock
   | CardDialogueBlock
   | CardDisguiseBlock
-  | { type: CardBlock.VOCABULARY; entries: VocabularyEntry[] }
+  | CardHomophoneBlock
+  | CardDefinitionBlock
+  | CardCalendarBlock
+  | CardPhasesBlock
 
 export type ArchiveDeck = {
   id: string

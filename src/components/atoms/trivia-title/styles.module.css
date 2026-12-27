@@ -1,0 +1,28 @@
+.title {
+  font-family: var(--serif);
+  font-size: clamp(2.375rem, 10.5cqi, 3.75rem);
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+
+.title rt {
+  font-size: 0.24em;
+}
+
+@media (max-height: 600px) {
+  .title {
+    font-size: 1.5rem;
+  }
+}
+
+@container (max-width: 300px) {
+  .title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 750px) {
+  .title {
+    font-size: 2rem;
+  }
+}

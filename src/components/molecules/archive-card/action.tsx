@@ -1,3 +1,16 @@
+import type { ComponentType } from 'react'
+
+import CardKanji from '@/components/atoms/card-kanji'
+import CardDialogue from '@/components/atoms/card-dialogue'
+import CardDisguise from '@/components/atoms/card-disguise'
+import CardSwatch from '@/components/atoms/card-swatch'
+import CardText from '@/components/atoms/card-text'
+import CardCalendar from '@/components/atoms/card-calendar'
+import CardDefinition from '@/components/atoms/card-definition'
+import CardHomophone from '@/components/atoms/card-homophone'
+import CardPhases from '@/components/atoms/card-phases'
+import CardWaka from '@/components/atoms/card-waka'
+
 import { CardBlock } from '@/common/constants/card-block'
 import { CardElement } from '@/common/constants/card-element'
 import { CardKind } from '@/common/constants/card-kind'
@@ -45,10 +58,50 @@ function listCardBlocks(card: ArchiveCard): (CardBlockData | null)[] {
         body(card.body),
         text(CardElement.SPAN, CardStyle.TAG, card.tag),
       ]
-    case CardKind.VOCABULARY:
+    case CardKind.HOMOPHONE:
       return [
-        text(CardElement.HEADING, CardStyle.EYEBROW, card.eyebrow),
-        { type: CardBlock.VOCABULARY, entries: card.entries },
+        {
+          type: CardBlock.HOMOPHONE,
+          kanji: card.kanji,
+          intro: card.intro,
+          meanings: card.meanings,
+          closing: card.closing,
+          sources: card.sources,
+        },
+      ]
+    case CardKind.DEFINITION:
+      return [
+        {
+          type: CardBlock.DEFINITION,
+          kanji: card.kanji,
+          caption: card.caption,
+          quote: card.quote,
+          paragraphs: card.paragraphs,
+          sources: card.sources,
+        },
+      ]
+    case CardKind.PHASES:
+      return [
+        {
+          type: CardBlock.PHASES,
+          kanji: card.kanji,
+          intro: card.intro,
+          phases: card.phases,
+          note: card.note,
+          sources: card.sources,
+        },
+      ]
+    case CardKind.CALENDAR:
+      return [
+        {
+          type: CardBlock.CALENDAR,
+          year: card.year,
+          initialMonth: card.initialMonth,
+          months: card.months,
+          highlight: card.highlight,
+          note: card.note,
+          sources: card.sources,
+        },
       ]
     case CardKind.WAKA:
       return [
@@ -87,4 +140,24 @@ export function resolveCardBlocks(card: ArchiveCard) {
   return listCardBlocks(card)
     .filter((block) => block !== null)
     .map((block, index) => ({ id: `${card.id}-${index}`, block }))
+}
+
+const cardBlocks = {
+  [CardBlock.TEXT]: CardText,
+  [CardBlock.KANJI]: CardKanji,
+  [CardBlock.SWATCH]: CardSwatch,
+  [CardBlock.WAKA]: CardWaka,
+  [CardBlock.DIALOGUE]: CardDialogue,
+  [CardBlock.DISGUISE]: CardDisguise,
+  [CardBlock.HOMOPHONE]: CardHomophone,
+  [CardBlock.DEFINITION]: CardDefinition,
+  [CardBlock.CALENDAR]: CardCalendar,
+  [CardBlock.PHASES]: CardPhases,
+}
+
+export function renderCardBlocks(card: ArchiveCard) {
+  return resolveCardBlocks(card).map(({ id, block }) => {
+    const Block = cardBlocks[block.type] as ComponentType<CardBlockData>
+    return <Block key={id} {...block} />
+  })
 }
