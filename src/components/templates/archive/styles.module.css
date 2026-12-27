@@ -255,6 +255,22 @@
   }
 }
 
+@media (max-width: 420px) {
+  .shortBrand {
+    right: 1.25rem;
+    width: 7rem;
+  }
+
+  .shortTitle {
+    font-size: 1.25rem;
+  }
+
+  .shortCaption {
+    font-size: 0.75rem;
+    text-wrap: balance;
+  }
+}
+
 @media (min-width: 768px) {
   .screen {
     --text-height: 13.75rem;
