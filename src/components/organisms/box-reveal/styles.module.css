@@ -1,0 +1,25 @@
+.room {
+  font-family: var(--shop);
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  background: radial-gradient(ellipse at 50% 120%, #1b2a5c 0%, #0f1736 45%, #070b1f 100%);
+  color: #e6ebfa;
+  text-align: center;
+}
+
+.room svg {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  translate: -50% -54%;
+}
+
+.hint {
+  position: absolute;
+  top: calc(42% + 4.5rem);
+  right: 0;
+  left: 0;
+}

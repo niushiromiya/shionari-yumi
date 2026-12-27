@@ -3,12 +3,13 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
 import type { ArchiveMenuId } from '@/common/constants/archive-menu-id'
 import { ArchiveStep } from '@/common/constants/archive-step'
-import type { ActiveSheet, Archive } from '@/common/models/archive'
+import type { ActiveSheet, Archive as ArchiveContent } from '@/common/models/archive'
+import Archive from '@/components/templates/archive'
 import { getArchive } from '@/services/archive'
 import { findSheetMenu, resolveStep } from '@/utils/archive-menu'
 
 function useArchiveContent() {
-  const [content, setContent] = useState<Archive | null>(null)
+  const [content, setContent] = useState<ArchiveContent | null>(null)
 
   useEffect(() => {
     getArchive().then(setContent)
@@ -26,6 +27,9 @@ export function useArchivePage() {
   const activeMenu = findSheetMenu(content?.menus ?? [], params.get('menu'))
   const sheetOpen = activeMenu !== null
   const openedId = useRef<ArchiveMenuId | null>(null)
+  const [revealing, setRevealing] = useState(() =>
+    Boolean((location.state as { reveal?: boolean } | null)?.reveal),
+  )
   const pushed = Boolean((location.state as { pushed?: boolean } | null)?.pushed)
 
   if (activeMenu && (sheet?.menu !== activeMenu || sheet.key !== location.key)) {
@@ -45,6 +49,10 @@ export function useArchivePage() {
   }, [activeMenu])
 
   const onStep = (step: ArchiveStep) => {
+    if (revealing) {
+      return
+    }
+
     navigate({ search: '' }, { replace: true, state: { step } })
   }
 
@@ -61,7 +69,14 @@ export function useArchivePage() {
     navigate({ search: '' }, { replace: true, state: { step: ArchiveStep.MENU } })
   }, [pushed, navigate])
 
+  const onRevealed = () => {
+    setRevealing(false)
+    navigate({ search: location.search }, { replace: true, state: null })
+  }
+
   return {
+    revealing,
+    onRevealed,
     content,
     step: resolveStep(sheetOpen, location.state),
     sheet,
@@ -70,4 +85,32 @@ export function useArchivePage() {
     onOpen,
     onClose,
   }
+}
+
+type ArchivePageState = ReturnType<typeof useArchivePage>
+
+export function renderArchive({
+  content,
+  step,
+  sheet,
+  sheetOpen,
+  onStep,
+  onOpen,
+  onClose,
+}: ArchivePageState) {
+  if (!content) {
+    return null
+  }
+
+  return (
+    <Archive
+      content={content}
+      step={step}
+      sheet={sheet}
+      sheetOpen={sheetOpen}
+      onStep={onStep}
+      onOpen={onOpen}
+      onClose={onClose}
+    />
+  )
 }

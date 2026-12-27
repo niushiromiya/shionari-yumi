@@ -1,13 +1,18 @@
-import Archive from '@/components/templates/archive'
+import BoxReveal from '@/components/organisms/box-reveal'
 
-import { useArchivePage } from './action'
+import { renderArchive, useArchivePage } from './action'
 
 export default function ArchivePage() {
-  const { content, ...archivePage } = useArchivePage()
+  const archivePage = useArchivePage()
 
-  if (!content) {
-    return null
-  }
-
-  return <Archive content={content} {...archivePage} />
+  return (
+    <>
+      {renderArchive(archivePage)}
+      <BoxReveal
+        active={archivePage.revealing}
+        ready={archivePage.content !== null}
+        onDone={archivePage.onRevealed}
+      />
+    </>
+  )
 }

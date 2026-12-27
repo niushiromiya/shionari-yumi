@@ -4,6 +4,9 @@ import type { CSSProperties, TouchEvent, WheelEvent } from 'react'
 import { ArchiveStep } from '@/common/constants/archive-step'
 import { ArchiveTiming } from '@/common/constants/archive-timing'
 import { Gesture } from '@/common/constants/gesture'
+import { resolveMoonPaths } from '@/utils/reflection'
+
+export const moon = resolveMoonPaths(1)
 
 function useStepGestures(sheetOpen: boolean, onStep: (step: ArchiveStep) => void) {
   const touchY = useRef<number | null>(null)
