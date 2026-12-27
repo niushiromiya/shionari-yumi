@@ -1,5 +1,6 @@
 import type { ActiveSheet, SheetMenu } from '@/common/models/archive'
 import MoonIcon from '@/components/atoms/moon-icon'
+import DeckPicker from '@/components/molecules/deck-picker'
 import CardDeck from '@/components/organisms/card-deck'
 
 import { renderPills, useCardSheet } from './action'
@@ -18,11 +19,20 @@ type CardSheetPanelProps = {
 }
 
 function CardSheetPanel({ menu, open, onClose }: CardSheetPanelProps) {
-  const { deck, showPills, pillsLabel, pills, closeRef, titleId } = useCardSheet(
-    menu,
-    open,
-    onClose,
-  )
+  const {
+    deck,
+    picking,
+    showBack,
+    showPills,
+    lastIndex,
+    onPick,
+    headButton,
+    flipped,
+    pillsLabel,
+    pills,
+    closeRef,
+    titleId,
+  } = useCardSheet(menu, open, onClose)
 
   return (
     <div
@@ -38,10 +48,25 @@ function CardSheetPanel({ menu, open, onClose }: CardSheetPanelProps) {
           ref={closeRef}
           type="button"
           className={styles.close}
-          aria-label="Tutup dan kembali ke menu"
-          onClick={onClose}
+          aria-label={headButton.label}
+          onClick={headButton.onClick}
         >
-          ✕
+          {!showBack && '✕'}
+          {showBack && (
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          )}
         </button>
         <h2 id={titleId} className={styles.title}>
           {menu.title}
@@ -53,7 +78,8 @@ function CardSheetPanel({ menu, open, onClose }: CardSheetPanelProps) {
           {renderPills(pills)}
         </div>
       )}
-      {deck && <CardDeck key={deck.id} cards={deck.cards} />}
+      {picking && <DeckPicker decks={menu.decks} focusIndex={lastIndex} onPick={onPick} />}
+      {deck && <CardDeck key={deck.id} cards={deck.cards} flipIn={flipped} />}
     </div>
   )
 }

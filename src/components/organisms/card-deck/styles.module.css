@@ -5,9 +5,20 @@
   margin-top: 0.5rem;
 }
 
+.deck[data-flip='true'] {
+  animation: flip-in 0.3s ease-out;
+}
+
+@keyframes flip-in {
+  from {
+    transform: perspective(900px) rotateY(-90deg);
+  }
+}
+
 .stack {
   position: absolute;
   inset: 0;
+  perspective: 900px;
   touch-action: pan-y;
   overscroll-behavior-x: contain;
   user-select: none;
@@ -24,6 +35,97 @@
     transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
     opacity 0.35s ease;
   will-change: transform;
+}
+
+.deck[data-flip='false'] .card {
+  animation: deal 0.6s cubic-bezier(0.15, 0.75, 0.25, 1) backwards;
+}
+
+.deck[data-flip='false'] .card:nth-child(1) {
+  --from-x: -55%;
+  --from-y: 70%;
+  --from-turn: -28deg;
+  animation-delay: 0.24s;
+}
+
+.deck[data-flip='false'] .card:nth-child(2) {
+  --from-x: 70%;
+  --from-y: 45%;
+  --from-turn: 24deg;
+  animation-delay: 0.12s;
+}
+
+.deck[data-flip='false'] .card:nth-child(n + 3) {
+  --from-x: -20%;
+  --from-y: 90%;
+  --from-turn: 14deg;
+}
+
+:global([role='dialog'][inert]) .card[aria-hidden='true'] {
+  animation: vanish 0.12s ease forwards;
+}
+
+:global([role='dialog'][inert]) .card[aria-hidden='false'] {
+  animation: stow 0.6s ease-in-out forwards;
+}
+
+:global([role='dialog'][inert]) .card[aria-hidden='false']::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(222, 234, 251, 0.45);
+  border-radius: 0.875rem;
+  background:
+    radial-gradient(
+      circle,
+      transparent 0 2.25rem,
+      rgba(222, 234, 251, 0.5) 2.25rem 2.3125rem,
+      transparent 2.375rem
+    ),
+    linear-gradient(to bottom, #151b54, #0c1038);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  animation: show-back 0s linear 0.18s forwards;
+}
+
+@keyframes stow {
+  30% {
+    rotate: y 90deg;
+    scale: 0.94;
+  }
+
+  60% {
+    translate: 0 0;
+    rotate: y 180deg;
+    scale: 0.9;
+  }
+
+  to {
+    translate: 0 120%;
+    rotate: y 180deg;
+    scale: 0.55;
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes show-back {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    translate: var(--from-x) var(--from-y);
+    rotate: var(--from-turn);
+    scale: 1.18;
+  }
 }
 
 .card[aria-hidden='false'] {
@@ -45,6 +147,10 @@
   justify-content: center;
   gap: 0.25rem;
   pointer-events: none;
+}
+
+:global([role='dialog'][inert]) .dots {
+  visibility: hidden;
 }
 
 .dots button {
@@ -100,7 +206,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  .card,
+  .deck[data-flip='false'] .card,
+  :global([role='dialog'][inert]) .card[aria-hidden],
+  :global([role='dialog'][inert]) .card[aria-hidden='false']::after {
+    animation: none;
     transition: none;
   }
 }
