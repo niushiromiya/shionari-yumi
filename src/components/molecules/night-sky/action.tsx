@@ -1,3 +1,5 @@
+import styles from './styles.module.css'
+
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 
@@ -81,4 +83,19 @@ export function useNightSky(step: ArchiveStep) {
       onEnd: () => remove(meteor.id),
     })),
   }
+}
+
+export function renderStars(stars: ReturnType<typeof useNightSky>['stars']) {
+  return stars.map((star) => <i key={star.id} className={styles.star} style={star.style} />)
+}
+
+export function renderMeteors(meteors: ReturnType<typeof useNightSky>['meteors']) {
+  return meteors.map((meteor) => (
+    <span
+      key={meteor.id}
+      className={styles.meteor}
+      style={meteor.style}
+      onAnimationEnd={meteor.onEnd}
+    />
+  ))
 }

@@ -2,7 +2,7 @@ import type { ActiveSheet, SheetMenu } from '@/common/models/archive'
 import MoonIcon from '@/components/atoms/moon-icon'
 import CardDeck from '@/components/organisms/card-deck'
 
-import { useCardSheet } from './action'
+import { renderPills, useCardSheet } from './action'
 import styles from './styles.module.css'
 
 type CardSheetProps = {
@@ -50,11 +50,7 @@ function CardSheetPanel({ menu, open, onClose }: CardSheetPanelProps) {
       </div>
       {showPills && (
         <div className={styles.pills} role="group" aria-label={pillsLabel}>
-          {pills.map((pill) => (
-            <button key={pill.id} type="button" aria-pressed={pill.pressed} onClick={pill.onSelect}>
-              {pill.label}
-            </button>
-          ))}
+          {renderPills(pills)}
         </div>
       )}
       {deck && <CardDeck key={deck.id} cards={deck.cards} />}

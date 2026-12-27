@@ -5,7 +5,7 @@ import NightSky from '@/components/molecules/night-sky'
 import CardSheet from '@/components/organisms/card-sheet'
 import MoonMenu from '@/components/organisms/moon-menu'
 
-import { useArchiveTemplate } from './action'
+import { renderTitleWords, useArchiveTemplate } from './action'
 import styles from './styles.module.css'
 
 type ArchiveProps = {
@@ -62,11 +62,7 @@ export default function Archive({
           </header>
 
           <div className={styles.shortBrand} aria-hidden="true">
-            <p className={styles.shortTitle}>
-              {brand.shortTitle.map((word) => (
-                <span key={word}>{word}</span>
-              ))}
-            </p>
+            <p className={styles.shortTitle}>{renderTitleWords(brand.shortTitle)}</p>
             <p className={styles.shortCaption}>{brand.dedication}</p>
           </div>
 

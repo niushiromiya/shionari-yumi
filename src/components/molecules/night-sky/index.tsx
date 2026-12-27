@@ -1,6 +1,6 @@
 import type { ArchiveStep } from '@/common/constants/archive-step'
 
-import { useNightSky } from './action'
+import { renderMeteors, renderStars, useNightSky } from './action'
 import styles from './styles.module.css'
 
 type NightSkyProps = {
@@ -12,17 +12,8 @@ export default function NightSky({ step }: NightSkyProps) {
 
   return (
     <div className={styles.sky} aria-hidden="true">
-      {stars.map((star) => (
-        <i key={star.id} className={styles.star} style={star.style} />
-      ))}
-      {meteors.map((meteor) => (
-        <span
-          key={meteor.id}
-          className={styles.meteor}
-          style={meteor.style}
-          onAnimationEnd={meteor.onEnd}
-        />
-      ))}
+      {renderStars(stars)}
+      {renderMeteors(meteors)}
     </div>
   )
 }

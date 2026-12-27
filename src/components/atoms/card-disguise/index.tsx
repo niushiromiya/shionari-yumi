@@ -1,7 +1,6 @@
-import type { CSSProperties } from 'react'
-
 import type { CardDisguiseBlock, NameGlyph } from '@/common/models/archive'
 
+import { renderNameGlyphs } from './action'
 import styles from './styles.module.css'
 
 type NameProps = {
@@ -11,17 +10,7 @@ type NameProps = {
 function Name({ glyphs }: NameProps) {
   return (
     <p className={styles.name} lang="ja">
-      {glyphs.map(({ text, accent, splitAt }) => (
-        <span
-          key={text}
-          className={styles.glyph}
-          data-accent={accent}
-          data-split={splitAt !== undefined}
-          style={{ '--split': `${splitAt}em` } as CSSProperties}
-        >
-          {text}
-        </span>
-      ))}
+      {renderNameGlyphs(glyphs)}
     </p>
   )
 }
