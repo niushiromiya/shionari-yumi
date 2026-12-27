@@ -5,7 +5,7 @@ import { ArchiveTiming } from '@/common/constants/archive-timing'
 import { Gesture } from '@/common/constants/gesture'
 import { Swipe } from '@/common/constants/swipe'
 import type { ArchiveCard } from '@/common/models/archive'
-import { clampIndex, resolveCardPose, resolveSwipe, type CardDrag } from '@/utils/card-deck'
+import { resolveCardPose, resolveSwipe, wrapIndex, type CardDrag } from '@/utils/card-deck'
 
 type Press = {
   id: number
@@ -16,8 +16,8 @@ type Press = {
   moving: boolean
 }
 
-function resolveCardStyle(index: number, current: number, drag: CardDrag | null) {
-  const pose = resolveCardPose(index, current, drag)
+function resolveCardStyle(index: number, current: number, total: number, drag: CardDrag | null) {
+  const pose = resolveCardPose(index, current, total, drag)
 
   return {
     transform: `translate3d(${pose.x}, ${pose.y}px, 0) rotate(${pose.rotate}deg) scale(${pose.scale})`,
@@ -26,8 +26,8 @@ function resolveCardStyle(index: number, current: number, drag: CardDrag | null)
   }
 }
 
-function isDragged(index: number, current: number, drag: CardDrag | null) {
-  return drag !== null && (index === current || index === current - 1)
+function isDragged(index: number, current: number, total: number, drag: CardDrag | null) {
+  return drag !== null && (index === current || index === wrapIndex(current - 1, total))
 }
 
 export function useCardDeck(cards: ArchiveCard[]) {
@@ -37,7 +37,7 @@ export function useCardDeck(cards: ArchiveCard[]) {
   const stackRef = useRef<HTMLDivElement>(null)
   const press = useRef<Press | null>(null)
 
-  const goTo = (index: number) => setCurrent(clampIndex(index, total))
+  const goTo = (index: number) => setCurrent(wrapIndex(index, total))
 
   useEffect(() => {
     const stack = stackRef.current
@@ -60,7 +60,7 @@ export function useCardDeck(cards: ArchiveCard[]) {
       }
 
       lockedUntil = Date.now() + ArchiveTiming.WHEEL_LOCK_MS
-      setCurrent((value) => clampIndex(value + Math.sign(event.deltaX), total))
+      setCurrent((value) => wrapIndex(value + Math.sign(event.deltaX), total))
     }
 
     stack.addEventListener('wheel', onWheel, { passive: false })
@@ -154,8 +154,8 @@ export function useCardDeck(cards: ArchiveCard[]) {
       card,
       active: index === current,
       hidden: index !== current,
-      dragging: isDragged(index, current, drag),
-      style: resolveCardStyle(index, current, drag),
+      dragging: isDragged(index, current, total, drag),
+      style: resolveCardStyle(index, current, total, drag),
       label: `Kartu ${index + 1} dari ${total}`,
       onSelect: () => goTo(index),
     })),
