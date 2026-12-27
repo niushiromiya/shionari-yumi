@@ -1,5 +1,6 @@
 import { ArchiveMenuId } from '@/common/constants/archive-menu-id'
 import { CardKind } from '@/common/constants/card-kind'
+import { LunarPhase } from '@/common/constants/lunar-phase'
 import { MoonPhase } from '@/common/constants/moon-phase'
 import type { Archive } from '@/common/models/archive'
 
@@ -78,19 +79,171 @@ export const archive: Archive = {
           label: 'Trivia',
           cards: [
             {
-              id: 'trivia-first',
-              kind: CardKind.NOTE,
-              body: 'Trivia nama Narumi, satu gagasan per kartu. Isi menyusul.',
+              id: 'meigen',
+              kind: CardKind.HOMOPHONE,
+              kanji: [
+                { text: '鳴', ruby: 'めい', accent: true },
+                { text: '海', faded: true },
+                { text: '弦', ruby: 'げん', accent: true },
+              ],
+              intro: 'Hilangkan laut (海) dari namanya, dan yang tersisa terbaca *meigen*.',
+              meanings: [
+                {
+                  term: [
+                    { text: '鳴', ruby: 'めい' },
+                    { text: '弦', ruby: 'げん' },
+                  ],
+                  meaning: 'tali busur yang dipetik tanpa anak panah, untuk mengusir roh jahat',
+                },
+                {
+                  term: [
+                    { text: '名', ruby: 'めい' },
+                    { text: '言', ruby: 'げん' },
+                  ],
+                  meaning: 'kata-kata bijak yang dikenang',
+                },
+                {
+                  term: [
+                    { text: '迷', ruby: 'めい' },
+                    { text: '言', ruby: 'げん' },
+                  ],
+                  meaning: 'omongan ngawur yang terdengar bijak',
+                },
+              ],
+              closing:
+                'Satu bunyi, tiga arti. Narumi sanggup melakukan ketiganya sebelum makan siang.',
+              sources: [
+                { label: 'Kotobank 鳴弦', href: 'https://kotobank.jp/word/%E9%B3%B4%E5%BC%A6' },
+                { label: '名言', href: 'https://kotobank.jp/word/%E5%90%8D%E8%A8%80' },
+                { label: '迷言', href: 'https://kotobank.jp/word/%E8%BF%B7%E8%A8%80' },
+              ],
             },
-            { id: 'trivia-second', kind: CardKind.NOTE, body: 'Trivia berikutnya. Isi menyusul.' },
             {
-              id: 'moon-vocabulary',
-              kind: CardKind.VOCABULARY,
-              eyebrow: 'Kosakata bulan',
-              entries: [
-                { term: '弦月', definition: 'definisi menyusul' },
-                { term: '上弦', definition: 'definisi menyusul' },
-                { term: '下弦', definition: 'definisi menyusul' },
+              id: 'narumi',
+              kind: CardKind.DEFINITION,
+              kanji: [
+                { text: '鳴', ruby: 'なる', accent: true },
+                { text: '海', ruby: 'み', accent: true },
+              ],
+              caption: 'narumi, menurut kamus bahasa Jepang',
+              quote: '“Gemuruh laut.”',
+              paragraphs: [
+                'Mirip dengan *shionari*. Nama ini sudah berisik, bahkan sebelum orangnya bicara.',
+                'Narumi juga nama daerah di Nagoya yang dahulu menjadi persinggahan para pelancong. Sejak empat abad lalu, daerah ini dikenal lewat Narumi shibori, kain yang diikat simpul demi simpul sebelum dicelup.',
+              ],
+              sources: [
+                { label: 'Kotobank', href: 'https://kotobank.jp/word/%E9%B3%B4%E6%B5%B7' },
+                {
+                  label: 'Prefektur Aichi',
+                  href: 'https://www.pref.aichi.jp/soshiki/sangyoshinko/201.html',
+                },
+              ],
+            },
+            {
+              id: 'gengetsu',
+              kind: CardKind.PHASES,
+              kanji: [
+                { text: '弦', ruby: 'げん', accent: true },
+                { text: '月', ruby: 'げつ' },
+              ],
+              intro:
+                '*Gengetsu*, bulan separuh. Lengkungnya busur, sisi lurusnya tali. Sepanjang 2026, ia datang 25 kali.',
+              phases: [
+                {
+                  phase: LunarPhase.FIRST_QUARTER,
+                  term: [
+                    { text: '上', ruby: 'じょう' },
+                    { text: '弦', ruby: 'げん' },
+                  ],
+                  name: 'Jōgen',
+                  description: 'Bulan sedang tumbuh menuju purnama. Sisi kanannya terang.',
+                },
+                {
+                  phase: LunarPhase.LAST_QUARTER,
+                  term: [
+                    { text: '下', ruby: 'か' },
+                    { text: '弦', ruby: 'げん' },
+                  ],
+                  name: 'Kagen',
+                  description: 'Purnama sudah lewat, bulan menyusut. Sisi kirinya terang.',
+                },
+              ],
+              note: 'Dilihat dari Jepang.',
+              sources: [
+                { label: 'Weblio', href: 'https://www.weblio.jp/content/%E4%B8%8B%E5%BC%A6' },
+              ],
+            },
+            {
+              id: 'gen-2026',
+              kind: CardKind.CALENDAR,
+              year: 2026,
+              initialMonth: 12,
+              months: [
+                {
+                  lastQuarter: [{ day: 11, time: '00.48' }],
+                  firstQuarter: [{ day: 26, time: '13.47' }],
+                },
+                {
+                  lastQuarter: [{ day: 9, time: '21.43' }],
+                  firstQuarter: [{ day: 24, time: '21.28' }],
+                },
+                {
+                  lastQuarter: [{ day: 11, time: '18.39' }],
+                  firstQuarter: [{ day: 26, time: '04.18' }],
+                },
+                {
+                  lastQuarter: [{ day: 10, time: '13.52' }],
+                  firstQuarter: [{ day: 24, time: '11.32' }],
+                },
+                {
+                  lastQuarter: [{ day: 10, time: '06.10' }],
+                  firstQuarter: [{ day: 23, time: '20.11' }],
+                },
+                {
+                  lastQuarter: [{ day: 8, time: '19.01' }],
+                  firstQuarter: [{ day: 22, time: '06.55' }],
+                },
+                {
+                  lastQuarter: [{ day: 8, time: '04.29' }],
+                  firstQuarter: [{ day: 21, time: '20.06' }],
+                },
+                {
+                  lastQuarter: [{ day: 6, time: '11.21' }],
+                  firstQuarter: [{ day: 20, time: '11.46' }],
+                },
+                {
+                  lastQuarter: [{ day: 4, time: '16.51' }],
+                  firstQuarter: [{ day: 19, time: '05.44' }],
+                },
+                {
+                  lastQuarter: [{ day: 3, time: '22.25' }],
+                  firstQuarter: [{ day: 19, time: '01.13' }],
+                },
+                {
+                  lastQuarter: [{ day: 2, time: '05.28' }],
+                  firstQuarter: [{ day: 17, time: '20.48' }],
+                },
+                {
+                  lastQuarter: [
+                    { day: 1, time: '15.09' },
+                    { day: 31, time: '03.59' },
+                  ],
+                  firstQuarter: [{ day: 17, time: '14.43' }],
+                },
+              ],
+              highlight: {
+                month: 12,
+                day: 28,
+                label: 'ulang tahun Narumi',
+                story:
+                  'Tanggal 28, di hari ulang tahunnya, bulan sedang menyusut menuju namanya. Ia tiba tiga hari kemudian.',
+              },
+              note: 'Waktu Jepang.',
+              sources: [
+                {
+                  label: 'NAOJ',
+                  href: 'https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou263.html',
+                },
               ],
             },
           ],

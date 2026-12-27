@@ -1,10 +1,14 @@
+import ArchiveCard from '@/components/molecules/archive-card'
+
+import styles from './styles.module.css'
+
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent } from 'react'
 
 import { ArchiveTiming } from '@/common/constants/archive-timing'
 import { Gesture } from '@/common/constants/gesture'
 import { Swipe } from '@/common/constants/swipe'
-import type { ArchiveCard } from '@/common/models/archive'
+import type { ArchiveCard as Card } from '@/common/models/archive'
 import { resolveCardPose, resolveSwipe, wrapIndex, type CardDrag } from '@/utils/card-deck'
 
 type Press = {
@@ -30,7 +34,7 @@ function isDragged(index: number, current: number, total: number, drag: CardDrag
   return drag !== null && (index === current || index === wrapIndex(current - 1, total))
 }
 
-export function useCardDeck(cards: ArchiveCard[]) {
+export function useCardDeck(cards: Card[]) {
   const total = cards.length
   const [current, setCurrent] = useState(0)
   const [drag, setDrag] = useState<CardDrag | null>(null)
@@ -167,4 +171,33 @@ export function useCardDeck(cards: ArchiveCard[]) {
       onKeyDown,
     },
   }
+}
+
+type DeckItems = ReturnType<typeof useCardDeck>['items']
+
+export function renderCards(items: DeckItems) {
+  return items.map((item) => (
+    <div
+      key={item.card.id}
+      className={styles.card}
+      data-dragging={item.dragging}
+      aria-hidden={item.hidden}
+      inert={item.hidden}
+      style={item.style}
+    >
+      <ArchiveCard card={item.card} />
+    </div>
+  ))
+}
+
+export function renderDots(items: DeckItems) {
+  return items.map((item) => (
+    <button
+      key={item.card.id}
+      type="button"
+      aria-label={item.label}
+      aria-current={item.active}
+      onClick={item.onSelect}
+    />
+  ))
 }

@@ -1,0 +1,143 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6em;
+}
+
+.head h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 4.7cqi, 1.6875rem);
+  font-weight: 400;
+}
+
+.head button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #535c96;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.3em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.head button:hover:not(:disabled),
+.head button:focus-visible {
+  border-color: var(--pink-light);
+  outline: none;
+}
+
+.head button:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.calendar {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.calendar th {
+  padding-bottom: 0.4em;
+  color: #aab2d8;
+  font-size: clamp(0.75rem, 2.4cqi, 0.875rem);
+  font-weight: 400;
+}
+
+.calendar td {
+  height: clamp(2.5625rem, min(9.6cqi, 6svh), 3.4375rem);
+  padding: 3px 0 0;
+  color: #aab2d8;
+  font-size: clamp(0.8125rem, 2.7cqi, 0.96875rem);
+  line-height: 1.2;
+  vertical-align: top;
+}
+
+.calendar .phase {
+  display: block;
+  width: clamp(0.875rem, 3.4cqi, 1.25rem);
+  height: auto;
+  margin: 3px auto 0;
+  aspect-ratio: 1;
+}
+
+.calendar td[data-quarter='true'] {
+  color: #fff;
+}
+
+.calendar td[data-marked='true'] {
+  color: var(--pink-light);
+}
+
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: 6px auto 0;
+  border-radius: 50%;
+  background: var(--pink-light);
+}
+
+.notes {
+  min-height: 5.1em;
+  margin-top: 0.3em;
+}
+
+@container (max-width: 300px) {
+  .head button {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .calendar th {
+    font-size: 0.6875rem;
+  }
+
+  .calendar td {
+    height: 2.125rem;
+  }
+}
+
+@media (max-height: 600px) {
+  .head {
+    margin-bottom: 0.2em;
+  }
+
+  .head h3 {
+    font-size: 1rem;
+  }
+
+  .head button {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .calendar th {
+    padding-bottom: 0.1em;
+    font-size: 0.625rem;
+  }
+
+  .calendar td {
+    height: 1.75rem;
+    padding-top: 1px;
+  }
+
+  .calendar .phase {
+    width: 0.625rem;
+    margin-top: 1px;
+  }
+
+  .dot {
+    margin-top: 2px;
+  }
+
+  .notes {
+    min-height: 4.4em;
+  }
+}

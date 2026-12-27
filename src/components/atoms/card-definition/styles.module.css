@@ -1,0 +1,25 @@
+.caption {
+  color: #aab2d8;
+  font-size: clamp(0.75rem, 2.4cqi, 0.875rem);
+}
+
+.quote {
+  font-size: clamp(1.25rem, 4.7cqi, 1.6875rem);
+  line-height: 1.45;
+}
+
+.part[data-accent='true'] {
+  color: var(--pink-light);
+}
+
+@media (max-height: 600px) {
+  .quote {
+    font-size: 1rem;
+  }
+}
+
+@container (max-width: 300px) {
+  .quote {
+    font-size: 1.125rem;
+  }
+}

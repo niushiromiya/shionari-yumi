@@ -1,0 +1,28 @@
+.meanings {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75em 1.3em;
+  align-items: center;
+  margin: 0;
+}
+
+.row {
+  display: contents;
+}
+
+.meanings dt {
+  color: var(--pink-light);
+  font-size: 1.75em;
+  line-height: 1.2;
+}
+
+.meanings dd {
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-height: 600px) {
+  .meanings {
+    gap: 0.35em 1em;
+  }
+}

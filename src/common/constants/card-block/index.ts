@@ -5,5 +5,8 @@ export enum CardBlock {
   WAKA = 'waka',
   DIALOGUE = 'dialogue',
   DISGUISE = 'disguise',
-  VOCABULARY = 'vocabulary',
+  HOMOPHONE = 'homophone',
+  DEFINITION = 'definition',
+  CALENDAR = 'calendar',
+  PHASES = 'phases',
 }
