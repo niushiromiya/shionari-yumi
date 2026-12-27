@@ -32,6 +32,14 @@
   opacity: 1;
 }
 
+.veil {
+  position: absolute;
+  inset: 0;
+  background: #070a1c;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .column {
   position: relative;
   max-width: 30rem;
@@ -71,6 +79,7 @@
 }
 
 .heroString {
+  fill: none;
   stroke: #deeafb;
   stroke-linecap: round;
   stroke-width: 1.5;

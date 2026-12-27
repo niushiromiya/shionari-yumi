@@ -11,7 +11,7 @@ export default function NightSky({ step }: NightSkyProps) {
   const { stars, meteors } = useNightSky(step)
 
   return (
-    <div className={styles.sky} aria-hidden="true">
+    <div className={styles.sky} aria-hidden="true" data-reveal="stars">
       {renderStars(stars)}
       {renderMeteors(meteors)}
     </div>

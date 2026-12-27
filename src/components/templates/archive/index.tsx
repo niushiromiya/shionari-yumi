@@ -5,7 +5,7 @@ import NightSky from '@/components/molecules/night-sky'
 import CardSheet from '@/components/organisms/card-sheet'
 import MoonMenu from '@/components/organisms/moon-menu'
 
-import { renderTitleWords, useArchiveTemplate } from './action'
+import { moon, renderTitleWords, useArchiveTemplate } from './action'
 import styles from './styles.module.css'
 
 type ArchiveProps = {
@@ -43,22 +43,27 @@ export default function Archive({
       style={screenStyle}
       {...gestures}
     >
+      <div className={styles.veil} data-reveal="veil" aria-hidden="true" />
       <NightSky step={step} />
       <div className={styles.column}>
         <div className={styles.stage} inert={sheetOpen}>
-          <svg className={styles.hero} viewBox="0 0 200 200" aria-hidden="true">
-            <circle cx="100" cy="100" r="80" className={styles.heroDisc} />
-            <path d="M100 20 A80 80 0 0 1 100 180 Z" fill="#e6eefc" />
-            <line x1="100" y1="6" x2="100" y2="194" className={styles.heroString} />
+          <svg className={styles.hero} viewBox="0 0 200 200" aria-hidden="true" data-reveal="moon">
+            <path d={moon.disc} data-moon="disc" className={styles.heroDisc} />
+            <path d={moon.half} data-moon="half" fill="#e6eefc" />
+            <path d={moon.string} data-moon="string" className={styles.heroString} />
           </svg>
 
           <header className={styles.brand} inert={!intro}>
-            <p className={styles.kanji} lang="ja">
+            <p className={styles.kanji} lang="ja" data-reveal="line">
               {brand.kanji}
             </p>
-            <h1>{brand.title}</h1>
-            <p className={styles.caption}>{brand.caption}</p>
-            <p className={styles.dedication}>{brand.dedication}</p>
+            <h1 data-reveal="line">{brand.title}</h1>
+            <p className={styles.caption} data-reveal="line">
+              {brand.caption}
+            </p>
+            <p className={styles.dedication} data-reveal="line">
+              {brand.dedication}
+            </p>
           </header>
 
           <div className={styles.shortBrand} aria-hidden="true">
@@ -81,6 +86,7 @@ export default function Archive({
             type="button"
             className={`${styles.chevron} ${styles.down}`}
             aria-label="Buka menu"
+            data-reveal="after"
             inert={!intro}
             onClick={onShowMenu}
           >

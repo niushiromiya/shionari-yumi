@@ -1,0 +1,11 @@
+.box {
+  width: 9.7rem;
+  height: auto;
+  overflow: visible;
+}
+
+.shadow {
+  fill: #0c0f2b;
+  opacity: 0.55;
+  filter: blur(5px);
+}
