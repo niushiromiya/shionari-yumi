@@ -1,0 +1,70 @@
+.trivia {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 0.75em;
+  justify-content: space-evenly;
+  align-self: stretch;
+  padding: clamp(0px, 10cqi - 1.5rem, 2.25rem) clamp(0.25rem, 10.5cqi - 1.25rem, 2.625rem) 0;
+  font-size: clamp(0.875rem, 3cqi, 1.09375rem);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.trivia p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.trivia span[data-accent='true'] {
+  font-style: italic;
+}
+
+.trivia .sources {
+  color: #aab2d8;
+  font-size: clamp(0.75rem, 2.4cqi, 0.875rem);
+}
+
+.sources a {
+  color: inherit;
+  text-decoration-color: #6f79ad;
+  text-underline-offset: 0.3em;
+}
+
+.sources a:hover,
+.sources a:focus-visible {
+  color: var(--pink-light);
+}
+
+@media (max-height: 600px) {
+  .trivia {
+    gap: 0.4em;
+    padding-top: 0;
+    font-size: 0.6875rem;
+    line-height: 1.45;
+  }
+
+  .trivia .sources {
+    font-size: 0.625rem;
+  }
+}
+
+@container (max-width: 300px) {
+  .trivia {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .trivia .sources {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 750px) {
+  .trivia {
+    gap: 0.4em;
+    padding-top: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+}

@@ -1,0 +1,63 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(226, 232, 255, 0.95);
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+.meteor {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 1px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95));
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.85));
+  opacity: 0;
+  transform: rotate(var(--angle));
+  animation: meteor 1.3s ease-out forwards;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--low);
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: var(--high);
+    transform: scale(1.15);
+  }
+}
+
+@keyframes meteor {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(-2rem);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(var(--distance));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    opacity: 0.6;
+    animation: none;
+  }
+
+  .meteor {
+    display: none;
+  }
+}

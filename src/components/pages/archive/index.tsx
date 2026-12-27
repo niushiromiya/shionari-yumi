@@ -1,5 +1,18 @@
-import ComingSoon from '@/components/templates/coming-soon'
+import BoxReveal from '@/components/organisms/box-reveal'
+
+import { renderArchive, useArchivePage } from './action'
 
 export default function ArchivePage() {
-  return <ComingSoon />
+  const archivePage = useArchivePage()
+
+  return (
+    <>
+      {renderArchive(archivePage)}
+      <BoxReveal
+        active={archivePage.revealing}
+        ready={archivePage.content !== null}
+        onDone={archivePage.onRevealed}
+      />
+    </>
+  )
 }

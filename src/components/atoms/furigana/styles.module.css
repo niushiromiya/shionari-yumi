@@ -1,0 +1,18 @@
+.glyph {
+  ruby-position: over;
+}
+
+.glyph rt {
+  color: #aab2d8;
+  font-size: 0.36em;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.glyph[data-accent='true'] {
+  color: var(--pink-light);
+}
+
+.glyph[data-faded='true'] {
+  opacity: 0.22;
+}

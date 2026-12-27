@@ -2,11 +2,12 @@ import styles from './styles.module.css'
 
 type ParcelProps = {
   brand: string
+  still?: boolean
 }
 
-export default function Parcel({ brand }: ParcelProps) {
+export default function Parcel({ brand, still = false }: ParcelProps) {
   return (
-    <div className={styles.parcel} aria-hidden="true">
+    <div className={styles.parcel} data-still={still} aria-hidden="true">
       <svg className={styles.box} viewBox="0 0 160 140" role="presentation" focusable="false">
         <polygon points="100,50 140,35 140,105 100,120" fill="#a8743d" />
         <polygon points="20,50 100,50 100,120 20,120" fill="#c58f52" />

@@ -1,14 +1,9 @@
-import ComingSoon from '@/components/templates/coming-soon'
-import OrderProcessing from '@/components/templates/order-processing'
+import Scanner from '@/components/templates/scanner'
 
-import { useProcessing } from './action'
+import { useScanPage } from './action'
 
 export default function ScanPage() {
-  const processing = useProcessing()
+  const scanPage = useScanPage()
 
-  if (processing) {
-    return <OrderProcessing />
-  }
-
-  return <ComingSoon />
+  return <Scanner {...scanPage} />
 }

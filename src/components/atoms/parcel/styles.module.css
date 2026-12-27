@@ -21,6 +21,11 @@
   animation: shadow 0.7s ease-in-out infinite alternate;
 }
 
+.parcel[data-still='true'] .box,
+.parcel[data-still='true'] .shadow {
+  animation: none;
+}
+
 @keyframes bounce {
   from {
     transform: translateY(0);

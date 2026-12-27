@@ -1,0 +1,26 @@
+.moon {
+  overflow: visible;
+}
+
+.disc {
+  fill: rgba(26, 28, 82, 0.88);
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1;
+}
+
+.lit {
+  fill: #deeafb;
+  fill-opacity: 0.94;
+  stroke: rgba(222, 234, 251, 0.95);
+  stroke-width: 1;
+  filter: drop-shadow(0 0 7px rgba(187, 209, 242, 0.7))
+    drop-shadow(0 0 16px rgba(187, 209, 242, 0.35));
+}
+
+.rim {
+  fill: none;
+  stroke: rgba(222, 234, 251, 0.85);
+  stroke-width: 1;
+  filter: drop-shadow(0 0 6px rgba(187, 209, 242, 0.6))
+    drop-shadow(0 0 14px rgba(187, 209, 242, 0.3));
+}
