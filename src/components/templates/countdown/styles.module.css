@@ -1,0 +1,56 @@
+.sky {
+  font-family: var(--shop);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 100svh;
+  padding: 1.5rem;
+  background: linear-gradient(to bottom, #090c23 0%, #212862 45%, #2b397b 82%);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  color: #eef1ff;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.units {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.units li {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 4rem;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid rgba(222, 234, 251, 0.3);
+  border-radius: 0.875rem;
+  background: rgba(12, 16, 56, 0.6);
+}
+
+.units strong {
+  font-size: 2rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 400;
+}
+
+.units span,
+.caption {
+  color: rgba(234, 238, 255, 0.66);
+  font-size: 0.75rem;
+}
+
+.caption {
+  margin: 0;
+  font-size: 1rem;
+}

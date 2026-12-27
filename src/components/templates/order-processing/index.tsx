@@ -3,7 +3,13 @@ import { comingSoon } from '@/data/coming-soon'
 
 import styles from './styles.module.css'
 
-export default function OrderProcessing() {
+type OrderProcessingProps = {
+  label?: string
+}
+
+export default function OrderProcessing({
+  label = comingSoon.processing.label,
+}: OrderProcessingProps) {
   const { processing } = comingSoon
 
   return (
@@ -11,7 +17,7 @@ export default function OrderProcessing() {
       <div className={styles.content} role="status">
         <Parcel brand={processing.brand} />
         <p className={styles.label}>
-          {processing.label}
+          {label}
           <span className={styles.dots} aria-hidden="true">
             <span>.</span>
             <span>.</span>
