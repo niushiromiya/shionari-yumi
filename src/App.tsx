@@ -13,7 +13,7 @@ export default function App() {
       <Route
         path="/scan"
         element={
-          <ReleaseGate unbox>
+          <ReleaseGate deliver>
             <ScanPage />
           </ReleaseGate>
         }
