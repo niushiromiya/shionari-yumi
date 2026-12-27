@@ -1,26 +1,19 @@
-import type { CSSProperties } from 'react'
-
 import type { CardWakaBlock } from '@/common/models/archive'
 
+import { renderPoemLines, renderRomajiLines } from './action'
 import styles from './styles.module.css'
 
-export default function CardWaka({ lines, poet, romaji, translation, source }: CardWakaBlock) {
+export default function CardWaka(props: CardWakaBlock) {
+  const { poet, translation, source } = props
+
   return (
     <div className={styles.waka}>
       <p className={styles.poem} lang="ja">
-        {lines.map((line, index) => (
-          <span key={line} style={{ '--step': index } as CSSProperties}>
-            {line}
-          </span>
-        ))}
+        {renderPoemLines(props)}
         <span className={styles.poet}>{poet}</span>
       </p>
       <div className={styles.below}>
-        <p className={styles.romaji}>
-          {romaji.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </p>
+        <p className={styles.romaji}>{renderRomajiLines(props)}</p>
         <p>{translation}</p>
         <p className={styles.muted}>{source}</p>
       </div>

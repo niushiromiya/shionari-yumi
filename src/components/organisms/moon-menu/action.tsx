@@ -1,3 +1,5 @@
+import MenuNode from '@/components/molecules/menu-node'
+
 import { useEffect, useRef, useState } from 'react'
 
 import { ArchiveTiming } from '@/common/constants/archive-timing'
@@ -37,4 +39,10 @@ export function useMoonMenu(menus: ArchiveMenu[], onOpen: (id: ArchiveMenuId) =>
     rippling: pressed === menu.id,
     onSelect: () => select(menu.id),
   }))
+}
+
+export function renderNodes(items: ReturnType<typeof useMoonMenu>) {
+  return items.map(({ menu, index, rippling, onSelect }) => (
+    <MenuNode key={menu.id} menu={menu} index={index} rippling={rippling} onSelect={onSelect} />
+  ))
 }

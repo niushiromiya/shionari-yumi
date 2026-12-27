@@ -83,3 +83,7 @@ export function useArchiveTemplate(
     onShowMenu: () => onStep(ArchiveStep.MENU),
   }
 }
+
+export function renderTitleWords(words: string[]) {
+  return words.map((word) => <span key={word}>{word}</span>)
+}

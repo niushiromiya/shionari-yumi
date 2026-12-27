@@ -38,3 +38,11 @@ export function useCardSheet(menu: SheetMenu, open: boolean, onClose: () => void
     titleId,
   }
 }
+
+export function renderPills(pills: ReturnType<typeof useCardSheet>['pills']) {
+  return pills.map((pill) => (
+    <button key={pill.id} type="button" aria-pressed={pill.pressed} onClick={pill.onSelect}>
+      {pill.label}
+    </button>
+  ))
+}
