@@ -94,6 +94,7 @@ export function renderArchive({
   step,
   sheet,
   sheetOpen,
+  revealing,
   onStep,
   onOpen,
   onClose,
@@ -108,6 +109,7 @@ export function renderArchive({
       step={step}
       sheet={sheet}
       sheetOpen={sheetOpen}
+      revealing={revealing}
       onStep={onStep}
       onOpen={onOpen}
       onClose={onClose}

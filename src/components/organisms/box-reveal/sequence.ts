@@ -1,6 +1,7 @@
 import { RevealStyle } from '@/common/constants/reveal-style'
 import { RevealTiming } from '@/common/constants/reveal-timing'
 import { openFlaps } from '@/utils/lid'
+import { prefersReducedMotion } from '@/utils/motion'
 import { resolveMoonPaths } from '@/utils/reflection'
 
 const easing = 'cubic-bezier(.3, 0, .3, 1)'
@@ -210,6 +211,39 @@ async function fadeOnly(session: Session, room: HTMLElement, isReady: () => bool
   }
 
   await session.play(room, [{ opacity: 1 }, { opacity: 0 }], { duration: RevealTiming.PAUSE_MS })
+}
+
+export function startEntrance() {
+  if (prefersReducedMotion()) {
+    return
+  }
+
+  const session = createSession()
+
+  function restore() {
+    clearMask(findAll('[data-reveal="line"]'))
+    drawMoon(1)
+  }
+
+  showArchive(session, 0)
+    .then(() => {
+      if (!session.isAlive()) {
+        return
+      }
+
+      restore()
+      session.release()
+    })
+    .catch((error: Error) => {
+      if (error.name !== 'AbortError') {
+        console.warn(error)
+      }
+    })
+
+  return () => {
+    session.stop()
+    restore()
+  }
 }
 
 type RevealOptions = {
