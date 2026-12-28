@@ -3,6 +3,7 @@ import { Fragment } from 'react'
 import { SymbolVisual } from '@/common/constants/symbol-visual'
 import type { SymbolArt, SymbolContent, TriviaSource } from '@/common/models/archive'
 import StarMap from '@/components/atoms/star-map'
+import { resolveAssetSrc } from '@/utils/asset'
 
 import styles from './styles.module.css'
 
@@ -11,7 +12,7 @@ export function renderArt(art: SymbolArt) {
     case SymbolVisual.PHOTO:
       return (
         <div className={styles.circle}>
-          <img src={art.src} alt={art.alt} draggable={false} />
+          <img src={resolveAssetSrc(art.src)} alt={art.alt} draggable={false} />
         </div>
       )
     case SymbolVisual.STAR_MAP:
