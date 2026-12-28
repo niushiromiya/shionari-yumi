@@ -13,6 +13,7 @@ type ArchiveProps = {
   step: ArchiveStep
   sheet: ActiveSheet | null
   sheetOpen: boolean
+  revealing: boolean
   onStep: (step: ArchiveStep) => void
   onOpen: (id: ArchiveMenuId) => void
   onClose: () => void
@@ -23,6 +24,7 @@ export default function Archive({
   step,
   sheet,
   sheetOpen,
+  revealing,
   onStep,
   onOpen,
   onClose,
@@ -33,6 +35,7 @@ export default function Archive({
     sheetOpen,
     menus.length,
     onStep,
+    revealing,
   )
 
   return (

@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, TouchEvent, WheelEvent } from 'react'
 
 import { ArchiveStep } from '@/common/constants/archive-step'
 import { ArchiveTiming } from '@/common/constants/archive-timing'
 import { Gesture } from '@/common/constants/gesture'
+import { startEntrance } from '@/components/organisms/box-reveal/sequence'
 import { resolveMoonPaths } from '@/utils/reflection'
 
 export const moon = resolveMoonPaths(1)
@@ -72,12 +73,29 @@ function useStepGestures(sheetOpen: boolean, onStep: (step: ArchiveStep) => void
   }
 }
 
+function useEntrance(step: ArchiveStep, revealing: boolean) {
+  const [pending, setPending] = useState(() => !revealing && step === ArchiveStep.INTRO)
+
+  if (pending && step !== ArchiveStep.INTRO) {
+    setPending(false)
+  }
+
+  useLayoutEffect(() => {
+    if (pending) {
+      return startEntrance()
+    }
+  }, [pending])
+}
+
 export function useArchiveTemplate(
   step: ArchiveStep,
   sheetOpen: boolean,
   menuCount: number,
   onStep: (step: ArchiveStep) => void,
+  revealing: boolean,
 ) {
+  useEntrance(step, revealing)
+
   return {
     gestures: useStepGestures(sheetOpen, onStep),
     intro: step === ArchiveStep.INTRO,
