@@ -8,8 +8,8 @@
 
 <br>
 
-_Between breaking waves that never come to rest,_<br>
-_the moon goes down like a bow at full stretch._
+_Amid waves that never come to rest,_<br>
+_the moon sinks like a drawn bow._
 
 **[📦 Open the package](https://niushiromiya.github.io/shionari-yumi/)**
 
@@ -19,11 +19,11 @@ _the moon goes down like a bow at full stretch._
 
 ## 🌗 Happy birthday, Narumi Gen
 
-> To the strongest captain, the worst spender, and my favorite scoundrel.
+> To my favorite scoundrel, the strongest captain and the worst with money:
 >
-> You search your own name often enough, so here is one more result for you. This time somebody drew it, printed it, and built it a place to stay.
+> You look yourself up online all the time, so here's one more result. This time, someone drew you, printed you on a postcard, and built you a little place on the internet.
 >
-> Happy birthday. May you be loved a little more every year, and may your money survive at least one Yamazon sale.
+> Happy birthday. May you be loved a little more every year, and may your wallet survive at least one Yamazon sale.
 >
 > **28 December 2026**<br>
 > With love, Niu
@@ -34,45 +34,47 @@ A small web archive about Narumi Gen, the captain of the First Division in _Kaij
 
 Inside, a menu of moon phases leads to four decks of cards and one suspicious order:
 
-|     | Menu          | What you will find                      |
-| --- | ------------- | --------------------------------------- |
-| 🌑  | **Aksara**    | The characters that make up his name    |
-| 🌒  | **Trivia**    | Wordplay, half-moons, and the sea       |
-| 🌓  | **Tentang**   | Why this site has the name it has       |
-| 🌔  | **Simbol**    | His birth flowers, star, and color      |
-| 🌕  | **Pesananmu** | Your order. Please do not ask who paid. |
+|     | Menu          | What's inside                      |
+| --- | ------------- | ---------------------------------- |
+| 🌑  | **Aksara**    | The kanji in his name              |
+| 🌒  | **Trivia**    | Wordplay, half-moons, and the sea  |
+| 🌓  | **Tentang**   | How the site got its name          |
+| 🌔  | **Simbol**    | His birth flowers, star, and color |
+| 🌕  | **Pesananmu** | Your order (don't ask who paid)    |
 
 ### Why "Shionari Yumi"?
 
-**汐鳴り** (_shionari_) is the roar of the tide, and **弓** (_yumi_) is a bow. Put them beside his name, **鳴海弦**, and they start to echo: both have the same 鳴, both have the sea, and there is a 弓 hiding inside 弦.
+**汐鳴り** (_shionari_) is the roar of the tide, and **弓** (_yumi_) is a bow. Set them beside his name, **鳴海弦**, and the two begin to echo each other: both contain 鳴, both evoke the sea, and 弦 has a 弓 hidden inside it.
 
 ## 🔍 How to open it
 
-**You have the postcard**
+**If you have the postcard**
 
 1. Scan the QR code on the back, or visit [the site](https://niushiromiya.github.io/shionari-yumi/) on your phone.
 2. Wait for the package to arrive, then tap **Mulai pindai** (_Start scanning_) and allow the camera.
-3. Point it at the illustration. Once it is recognized, open the archive.
+3. Point the camera at the illustration. Once it's recognized, open the archive.
 
-**You do not have the postcard**
+**If you don't have the postcard**
 
 1. Save the illustration at the top of this page.
 2. Visit [the site](https://niushiromiya.github.io/shionari-yumi/) and tap **Unggah gambar ilustrasi** (_Upload the illustration_).
 3. Choose the picture, then open the archive.
 
+In a hurry? Tap **Buka arsip tanpa memindai** (_Open the archive without scanning_) and skip straight to it.
+
 Recognition runs entirely in your browser. Nothing is recorded, uploaded, or stored.
 
 ## 🌏 A note on language
 
-The archive is written in **Indonesian**, with Japanese quoted as written.
+The archive is written in **Indonesian**, with Japanese quotes left in the original.
 
-Would you like to read it in English? Send me a message on X at [@u4638_niu](https://x.com/u4638_niu). Questions, corrections, and shouting about Narumi are welcome too.
+If you'd like to read it in English, message me on X at [@u4638_niu](https://x.com/u4638_niu). Questions, corrections, and screaming about Narumi are welcome too.
 
 ---
 
 ## 🛠️ For the curious
 
-Built with React 19, TypeScript, Vite, React Router, CSS Modules, and [MindAR](https://github.com/hiukim/mind-ar-js) for image recognition. It is a static site on GitHub Pages, with no backend.
+Built with React 19, TypeScript, Vite, React Router, CSS Modules, and [MindAR](https://github.com/hiukim/mind-ar-js) for image recognition. It's a static site hosted on GitHub Pages, with no backend.
 
 <details>
 <summary><b>Run it locally</b></summary>
@@ -148,7 +150,7 @@ public/targets/          Compiled MindAR image target
 public/assets/           Images
 ```
 
-Imports use the `@/` alias for `src/` and `@tests/` for `tests/`. Components import atoms, molecules, organisms, templates, pages, never upward.
+Imports use the `@/` alias for `src/` and `@tests/` for `tests/`. Components only import from the levels below them (atoms, molecules, organisms, templates, pages), never from above.
 
 </details>
 
@@ -169,7 +171,7 @@ In the repository settings, Pages must use **GitHub Actions** as its source.
 
 ## 💌 Credits
 
-Illustration, writing, and code by [Niu](https://x.com/u4638_niu). You may save the illustration to open the archive, but please do not repost it.
+Illustration, writing, and code by [Niu](https://x.com/u4638_niu). Feel free to save the illustration to open the archive, but please don't repost it.
 
 This is an unofficial fan work. _Kaiju No. 8_ and Narumi Gen belong to Naoya Matsumoto and Shueisha.
 
