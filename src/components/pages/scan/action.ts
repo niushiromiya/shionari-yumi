@@ -105,7 +105,7 @@ export function useScanPage() {
     startLabel: resolveStartLabel(state.status),
     showStart: startable,
     showArchive: state.detected || matched,
-    showFallback: !matched && (state.status === ScannerStatus.ERROR || showHint),
+    showFallback: !state.detected && !matched,
     showHint,
     showUpload: startable && image.status !== ImageScanStatus.SCANNING,
     imageMessage: resolveImageMessage(image.status),
